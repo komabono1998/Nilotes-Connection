@@ -35,7 +35,7 @@ $soc = array_filter( array( 'YouTube' => setting( 'youtube' ), 'Instagram' => se
 <?= $content ?>
 </main>
 <footer class="foot">
-	<section class="news-band"><svg class="head-bg" viewBox="60 500 440 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><?= terrain( 'clay' ) ?></svg><?= sun_bg() ?><div class="wrap"><div><h2><?= we( 'menu.news.title' ) ?></h2><p><?= we( 'menu.news.text' ) ?></p></div><div><?php newsletter(); ?><?php if ( $privacy ) : ?><p class="small">Read how we use your details in the <a href="<?= e( link_to( $privacy ) ) ?>">privacy notice</a>.</p><?php endif; ?></div></div></section>
+	<section class="news-band"><svg class="head-bg" viewBox="60 500 440 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><?= terrain_band() ?></svg><?= sun_bg() ?><div class="wrap"><div><h2><?= we( 'menu.news.title' ) ?></h2><p><?= we( 'menu.news.text' ) ?></p></div><div><?php newsletter(); ?><?php if ( $privacy ) : ?><p class="small">Read how we use your details in the <a href="<?= e( link_to( $privacy ) ) ?>">privacy notice</a>.</p><?php endif; ?></div></div></section>
 	<div class="wrap foot-main">
 		<div class="foot-brand"><a class="<?= mark_class() ?>" href="<?= e( url() ) ?>"><?= mark() ?></a><p class="foot-line"><?= we( 'menu.foot.line' ) ?></p>
 		<?php if ( $soc ) : ?><ul class="foot-soc"><?php foreach ( $soc as $l => $u ) : ?><li><a href="<?= e( $u ) ?>" rel="noopener"><?= e( $l ) ?></a></li><?php endforeach; ?></ul><?php endif; ?></div>

@@ -56,6 +56,11 @@ function terrain( $tone ) {
 	return '<image href="' . e( asset( 'terrain-' . $tone . '.webp' ) ) . '" x="-120" y="380" width="640" height="420" preserveAspectRatio="none"/>';
 }
 
+/** The strip of terrain behind the newsletter, on every page: a small picture of only the part that shows. */
+function terrain_band() {
+	return '<image href="' . e( asset( 'terrain-band.webp' ) ) . '" x="60" y="500" width="440" height="90" preserveAspectRatio="none"/>';
+}
+
 /** Title artwork for a production: real terrain with a simple drawn sign. Never a community's own patterns. */
 function plate( $kind, $wide = false ) {
 	$views = array( 'sound' => array( 'clay', '282 408 120 90' ), 'spotlight' => array( 'dark', '190 610 120 90' ), 'journey' => array( 'light', '270 560 160 120' ), 'lineage' => array( 'dark', '300 440 120 90' ), 'echo' => array( 'clay', '150 600 140 105' ), 'place' => array( 'dark', '205 590 150 112' ) );
