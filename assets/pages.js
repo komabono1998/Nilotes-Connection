@@ -1,6 +1,7 @@
 /** What moves on the inner pages, one block per piece. Every piece works as plain content if this file never runs. */
 (function () {
 	var d = document, $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+	var root = getComputedStyle(d.documentElement); function hue(n) { return root.getPropertyValue('--' + n).trim() || '#FF9528'; } // Brand colours, as set in the admin
 	var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 	function each(sel, fn) { $$(sel).forEach(function (el) { try { fn(el); } catch (x) { if (window.console) console.error(x); } }); }
 	function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -354,7 +355,7 @@
 
 	/* The festival crowd. Every dot is a person: five groups that can be called to the stage, walked through, or brought together */
 	each('[data-crowd]', function (box) {
-		var ground = $('.crowd-ground', box), cv = $('canvas', ground), ctx = cv.getContext('2d'), parts = $$('[data-part]', box), tones = ['#FF9528', '#FFF6EA', '#9ECE21', '#E8621A', '#E9C08F'], small = matchMedia('(max-width:899px)').matches, EACH = small ? 95 : 165, ALL = EACH * 5, folk = [], W = 0, H = 0, R = 4, mode = '', px = null, py = 0, raf = 0, last = 0, seen = false, met = false, waves = [], i;
+		var ground = $('.crowd-ground', box), cv = $('canvas', ground), ctx = cv.getContext('2d'), parts = $$('[data-part]', box), tones = [hue('orange'), '#FFF6EA', hue('leaf'), '#E8621A', '#E9C08F'], small = matchMedia('(max-width:899px)').matches, EACH = small ? 95 : 165, ALL = EACH * 5, folk = [], W = 0, H = 0, R = 4, mode = '', px = null, py = 0, raf = 0, last = 0, seen = false, met = false, waves = [], i;
 		/* Each sign is drawn once, solid, in a box of 100, then people are stood on it in rows */
 		function round(c, x, y, w, h, r) { c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 		var draw = {

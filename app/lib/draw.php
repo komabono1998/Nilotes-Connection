@@ -68,11 +68,11 @@ function plate( $kind, $wide = false ) {
 			$a .= '<rect rx="3" x="' . ( 78 + $i * 17 ) . '" y="' . ( 150 - $h / 2 ) . '" width="7" height="' . $h . '" fill="#FFF6EA"/>';
 		}
 	} elseif ( 'spotlight' === $kind ) {
-		$a = '<circle cx="200" cy="150" r="82" fill="none" stroke="#FF9528" stroke-width="5"/><circle cx="200" cy="150" r="104" fill="none" stroke="#FFF6EA" stroke-width="1.5" opacity=".6"/><circle cx="200" cy="128" r="25" fill="#FFF6EA"/><path d="M152 204a48 44 0 0 1 96 0z" fill="#FFF6EA"/>';
+		$a = '<circle cx="200" cy="150" r="82" fill="none" style="stroke:var(--orange)" stroke-width="5"/><circle cx="200" cy="150" r="104" fill="none" stroke="#FFF6EA" stroke-width="1.5" opacity=".6"/><circle cx="200" cy="128" r="25" fill="#FFF6EA"/><path d="M152 204a48 44 0 0 1 96 0z" fill="#FFF6EA"/>';
 	} elseif ( 'journey' === $kind ) {
-		$a = '<path d="M70 235C120 235 120 150 180 160S250 210 285 130 330 70 345 66" fill="none" stroke="#D9731A" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/><circle cx="70" cy="235" r="9" fill="#24130C"/><path d="M345 74c-17-21-23-30-23-41a23 23 0 0 1 46 0c0 11-6 20-23 41z" fill="#D9731A"/><circle cx="345" cy="33" r="8" fill="#FFF6EA"/>';
+		$a = '<path d="M70 235C120 235 120 150 180 160S250 210 285 130 330 70 345 66" fill="none" stroke="#D9731A" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/><circle cx="70" cy="235" r="9" style="fill:var(--night)"/><path d="M345 74c-17-21-23-30-23-41a23 23 0 0 1 46 0c0 11-6 20-23 41z" fill="#D9731A"/><circle cx="345" cy="33" r="8" fill="#FFF6EA"/>';
 	} elseif ( 'lineage' === $kind ) {
-		$a = '<g fill="none" stroke="#FF9528" stroke-width="4"><path d="M200 246v-52M200 194c0-34-62-24-62-60M200 194c0-34 62-24 62-60M138 134c0-28-34-24-34-54M138 134c0-28 34-24 34-54M262 134c0-28-34-24-34-54M262 134c0-28 34-24 34-54"/></g><g fill="#FFF6EA"><circle cx="104" cy="74" r="9"/><circle cx="172" cy="74" r="9"/><circle cx="228" cy="74" r="9"/><circle cx="296" cy="74" r="9"/><circle cx="138" cy="134" r="9"/><circle cx="262" cy="134" r="9"/><circle cx="200" cy="194" r="11"/></g>';
+		$a = '<g fill="none" style="stroke:var(--orange)" stroke-width="4"><path d="M200 246v-52M200 194c0-34-62-24-62-60M200 194c0-34 62-24 62-60M138 134c0-28-34-24-34-54M138 134c0-28 34-24 34-54M262 134c0-28-34-24-34-54M262 134c0-28 34-24 34-54"/></g><g fill="#FFF6EA"><circle cx="104" cy="74" r="9"/><circle cx="172" cy="74" r="9"/><circle cx="228" cy="74" r="9"/><circle cx="296" cy="74" r="9"/><circle cx="138" cy="134" r="9"/><circle cx="262" cy="134" r="9"/><circle cx="200" cy="194" r="11"/></g>';
 	} elseif ( 'echo' === $kind ) {
 		foreach ( array( 16, 40, 66, 94, 124, 156 ) as $i => $r ) {
 			$a .= '<circle cx="200" cy="150" r="' . $r . '" fill="' . ( $i ? 'none' : '#FFF6EA' ) . '" stroke="#FFF6EA" stroke-width="' . ( 4.5 - $i * .6 ) . '" opacity="' . ( 1 - $i * .15 ) . '"/>';

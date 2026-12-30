@@ -226,7 +226,7 @@ function settings_groups() {
 			'email'   => array( 'Public email', 'text' ),
 			'phone'   => array( 'Public phone', 'text' ),
 			'address' => array( 'Address', 'text' ),
-			'notify'  => array( 'Send enquiries to', 'text', 'Defaults to the site administrator’s email.' ),
+			'notify'  => array( 'Send enquiries to', 'text', 'Leave empty to use the public email.' ),
 		),
 		'Social links'     => array(
 			'youtube' => array( 'YouTube', 'url' ), 'instagram' => array( 'Instagram', 'url' ), 'facebook' => array( 'Facebook', 'url' ), 'tiktok' => array( 'TikTok', 'url' ), 'x' => array( 'X', 'url' ),

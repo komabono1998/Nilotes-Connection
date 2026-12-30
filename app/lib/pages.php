@@ -123,6 +123,7 @@ function site_pages() {
 				'title' => array( 'Heading', 'line', 'About the language branches' ),
 				'text'  => array( 'Text', 'long', "Linguists group Nilotic languages as Western, Eastern and Southern. Acholi, Lango, Dinka, Nuer and Dholuo are Western; Bari, Teso-Turkana and Maa are Eastern; Nandi, Pakot and Datoga are Southern.\n\nThese labels describe languages. They do not rank people or set limits on identity.\n\nEach point marks one place within a homeland. It is not a boundary." ),
 			) ),
+			'faces'     => array( 'Featured people and creative directory', array( 'f_title' => array( 'Heading over featured people', 'line', 'People to know' ), 'c_title' => array( 'Heading over the creative directory', 'line', 'Creative directory' ) ), 'more' => array( 'person' ), 'note' => 'Appears once someone is added under People as “Featured person” or “Creative directory”.' ),
 		) ),
 		'community' => array( 'Community pages', '', array(
 			'wait' => array( 'While a profile waits for approval', array(
@@ -410,6 +411,7 @@ function look_css() {
 		$v = w( 'look.colour.' . $k );
 		if ( $v !== $f[2] && preg_match( '/^#[0-9A-Fa-f]{6}$/', $v ) ) {
 			$out .= '--' . $k . ':' . $v . ';' . ( 'night' === $k ? '--charcoal:' . $v . ';' : ( 'orange' === $k ? '--ochre:' . $v . ';' : '' ) );
+			$out .= in_array( $k, array( 'night', 'orange', 'wood' ), true ) ? '--' . $k . '-rgb:' . implode( ',', array_map( 'hexdec', str_split( substr( $v, 1 ), 2 ) ) ) . ';' : '';
 		}
 	}
 	return $out ? '<style>:root{' . $out . '}</style>' : '';

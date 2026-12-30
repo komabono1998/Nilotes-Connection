@@ -9,7 +9,7 @@ $soc = array_filter( array( 'YouTube' => setting( 'youtube' ), 'Instagram' => se
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e( $full ) ?></title>
 <meta name="description" content="<?= e( $desc ) ?>">
-<meta name="theme-color" content="#24130C">
+<meta name="theme-color" content="<?= we( 'look.colour.night' ) ?>">
 <?php if ( $private || is_local() ) : ?><meta name="robots" content="noindex"><meta name="referrer" content="same-origin"><?php endif; ?>
 <meta property="og:site_name" content="Nilotes Connection"><meta property="og:title" content="<?= e( $full ) ?>"><meta property="og:description" content="<?= e( $desc ) ?>">
 <?php $share = ! empty( $share ) && media_url( $share ) ? $share : w( 'look.share.image' ); if ( ! empty( $share ) && media_url( $share ) ) : ?><meta property="og:image" content="<?= e( full_url( 'uploads/' . media( $share )['file'] ) ) ?>"><?php endif; ?>
@@ -41,7 +41,7 @@ $soc = array_filter( array( 'YouTube' => setting( 'youtube' ), 'Instagram' => se
 		<?php if ( $soc ) : ?><ul class="foot-soc"><?php foreach ( $soc as $l => $u ) : ?><li><a href="<?= e( $u ) ?>" rel="noopener"><?= e( $l ) ?></a></li><?php endforeach; ?></ul><?php endif; ?></div>
 		<?php foreach ( array( 1, 2, 3 ) as $k ) : ?><nav aria-label="<?= we( 'menu.foot.t' . $k ) ?>"><h3><?= we( 'menu.foot.t' . $k ) ?></h3><ul><?php foreach ( w( 'menu.foot.l' . $k ) as $l ) : ?><li><a href="<?= e( href( $l['to'] ) ) ?>"><?= e( $l['label'] ) ?></a></li><?php endforeach; ?></ul></nav><?php endforeach; ?>
 	</div>
-	<div class="wrap foot-legal"><p>© <?= date( 'Y' ) ?> <?= we( 'menu.foot.legal' ) ?></p><?php $contact = array_filter( array( setting( 'phone' ), setting( 'address' ) ) ); if ( $contact ) : ?><p><?= e( implode( ', ', $contact ) ) ?></p><?php endif; ?><p>Maps and terrain: Natural Earth</p><p><a href="<?= e( url( 'admin/' ) ) ?>"><?= user() ? 'Staff area' : 'Staff sign-in' ?></a></p></div>
+	<div class="wrap foot-legal"><p>© <?= date( 'Y' ) ?> <?= we( 'menu.foot.legal' ) ?></p><?php $contact = array_filter( array( setting( 'phone' ) ? '<a href="tel:' . e( preg_replace( '/[^+\d]/', '', setting( 'phone' ) ) ) . '">' . e( setting( 'phone' ) ) . '</a>' : '', filter_var( setting( 'email' ), FILTER_VALIDATE_EMAIL ) ? '<a href="mailto:' . e( setting( 'email' ) ) . '">' . e( setting( 'email' ) ) . '</a>' : '', e( setting( 'address' ) ) ) ); if ( $contact ) : ?><p><?= implode( ', ', $contact ) ?></p><?php endif; ?><p>Maps and terrain: Natural Earth</p><p><a href="<?= e( url( 'admin/' ) ) ?>"><?= user() ? 'Staff area' : 'Staff sign-in' ?></a></p></div>
 </footer>
 <?php if ( user() ) { staff_bar( $vars['c'] ?? null ); } ?>
 </body>

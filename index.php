@@ -54,7 +54,7 @@ register_shutdown_function( function () {
 } );
 
 /** Show one item if the public, or this member of staff, may see it. */
-$show = function ( $type, $view ) use ( $b ) {
+$show = function ( $type, $view ) use ( &$b ) {
 	$c = item_by_slug( $type, $b );
 	if ( ! $c || ( ! is_public( $c ) && ! can_edit( $c ) ) ) {
 		not_found();

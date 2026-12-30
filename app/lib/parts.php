@@ -199,10 +199,23 @@ function video( $link, $title ) {
 function gallery( $ids ) {
 	photo_wall( $ids );
 }
+/** Is this partnership running today? */
+function partner_now( $c ) {
+	$t = date( 'Y-m-d' );
+	return ( ! f( $c, 'from' ) || f( $c, 'from' ) <= $t ) && ( ! f( $c, 'to' ) || f( $c, 'to' ) >= $t );
+}
+/** The conditions a community has chosen for its material. */
+function tk_line( $c ) {
+	if ( ! f( $c, 'tk_label' ) ) {
+		return '';
+	}
+	return ' Conditions of use: ' . ( f( $c, 'tk_url' ) ? '<a href="' . e( f( $c, 'tk_url' ) ) . '">' . e( f( $c, 'tk_label' ) ) . '</a>' : e( f( $c, 'tk_label' ) ) ) . '.';
+}
 function logos( $list ) {
 	echo '<ul class="logos">';
 	foreach ( $list as $c ) {
-		$in = $c['image'] ? img( $c['image'], '', true ) : e( $c['title'] );
+		$in = $c['image'] ? preg_replace( '/ alt="[^"]*"/', ' alt="' . str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), e( $c['title'] ) ) . '"', img( $c['image'], '', true ), 1 ) : e( $c['title'] );
+		$in .= f( $c, 'kind' ) ? '<small>' . e( f( $c, 'kind' ) ) . '</small>' : '';
 		echo '<li>' . ( f( $c, 'website' ) ? '<a href="' . e( f( $c, 'website' ) ) . '" rel="noopener">' . $in . '</a>' : $in ) . '</li>';
 	}
 	echo '</ul>';

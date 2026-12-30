@@ -1,5 +1,6 @@
 (function () {
 	var d = document, $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+	var root = getComputedStyle(d.documentElement); function hue(n) { return root.getPropertyValue('--' + n).trim() || '#FF9528'; } // Brand colours, as set in the admin
 	d.documentElement.classList.add('js');
 
 	/* Menu */
@@ -194,7 +195,7 @@
 				if (wave > .004) { if (sign === 'sound') y *= 1 - wave * .55 * (.5 + .5 * Math.sin(last / 130 + x * 7)); else if (sign === 'echo') { var r = Math.hypot(x, y) || 1, g = 1 + wave * .06 * Math.sin(r * 15 - last / 130) / r * .8; x *= g; y *= g; } else y += wave * .012 * Math.sin(i / 34 - last / 170); }
 				x = cx + x * S + p.ox; y = cy + y * S + p.oy; if (!i || p.h < .5) ctx.moveTo(x, y); else ctx.lineTo(x, y);
 			}
-			ctx.lineWidth = Math.max(4, S * .021); ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = '#FF9528'; ctx.stroke(); ctx.fillStyle = '#FFF6EA';
+			ctx.lineWidth = Math.max(4, S * .021); ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = hue('orange'); ctx.stroke(); ctx.fillStyle = '#FFF6EA';
 			dots.forEach(function (q) { if (q.r > .003) { ctx.beginPath(); ctx.arc(cx + q.x * S, cy + q.y * S, q.r * S, 0, 7); ctx.fill(); } });
 		}
 		function frame(t) {
@@ -353,7 +354,7 @@
 	$$('[data-strand]').forEach(function (box) {
 		var stage = $('.strand-stage', box), svg = $('.strand-line', box), line = $('path', svg), group = $('g', svg), wide = matchMedia('(min-width:1000px)');
 		var beads = $$('li', box).map(function (li) { return { li: li, b: $('button', li), p: $('p', li) }; }), on = -1, pts = [], W = 0, H = 0, D = 0, held = null, raf = 0, last = 0, bank = 0, still = 0, seen = false;
-		var top = 26, STEP = 1 / 120, tones = ['#FF9528', '#24130C', '#B04E08', '#E9D3BC', '#24130C', '#9ECE21', '#B04E08'];
+		var top = 26, STEP = 1 / 120, tones = [hue('orange'), hue('night'), hue('terracotta'), hue('sand'), hue('night'), hue('leaf'), hue('terracotta')];
 
 		function pick(i) {
 			on = i; beads.forEach(function (x, k) { x.li.classList.toggle('is-on', k === i); x.b.setAttribute('aria-expanded', k === i); });
@@ -581,7 +582,7 @@
 	$$('[data-beads]').forEach(function (box) {
 		var li = $$('li', box), NS = 'http://www.w3.org/2000/svg', svg = d.createElementNS(NS, 'svg'), line = d.createElementNS(NS, 'path'), small = [], n = li.length, o = [], v = [], ys = [], X = 34, H = 0, run = 0, last = null, still = matchMedia('(prefers-reduced-motion:reduce)').matches; if (!n) return;
 		svg.setAttribute('class', 'cord'); svg.setAttribute('aria-hidden', 'true'); svg.appendChild(line); for (var i = 0; i <= n; i++) { o[i] = v[i] = 0; } /* The last one is the loose end. */
-		for (i = 0; i < (n - 1) * 3 + 3; i++) { var c = d.createElementNS(NS, 'circle'); c.setAttribute('r', i % 3 === 1 ? 4.5 : 3.2); c.setAttribute('fill', ['#FBF5EC', '#B04E08', '#FF9528'][(i + (i / 3 | 0)) % 3]); svg.appendChild(c); small.push(c); }
+		for (i = 0; i < (n - 1) * 3 + 3; i++) { var c = d.createElementNS(NS, 'circle'); c.setAttribute('r', i % 3 === 1 ? 4.5 : 3.2); c.setAttribute('fill', [hue('ivory'), hue('terracotta'), hue('orange')][(i + (i / 3 | 0)) % 3]); svg.appendChild(c); small.push(c); }
 		box.prepend(svg); box.classList.add('is-live');
 		function measure() { var b = box.getBoundingClientRect(); H = b.height; X = parseFloat(getComputedStyle(box).getPropertyValue('--bx')) || 34; ys = li.map(function (l) { var r = l.getBoundingClientRect(); return r.top - b.top + r.height / 2; }); ys.push(H); draw(); }
 		function draw() {
