@@ -1,0 +1,3 @@
+<?php /** The partner call: a wall whose blocks fall into place. Each block opens the partner form with that interest chosen. */ ?>
+<section class="build" id="partner-with-us" data-build><svg class="head-bg" viewBox="200 560 260 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><?= terrain( 'dark' ) ?></svg><div class="wrap build-in"><div><h2 class="big"><?= we( 'home.partner.title' ) ?></h2><p><?= we( 'home.partner.text' ) ?></p><p><?= wbtn( 'home.partner.b' ) ?></p></div>
+<ul class="wall"><?php foreach ( partner_ways() as $w ) : ?><li><a href="<?= e( url( 'partners/?interest=' . rawurlencode( $w ) . '#partner' ) ) ?>"><?= e( $w ) ?></a></li><?php endforeach; ?></ul></div></section>

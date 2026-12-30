@@ -1,0 +1,8 @@
+<p class="lead">Choose a page to change its words, pictures, buttons and the order of its sections. You see the result beside it before you save.</p>
+<h2>Pages of the website</h2>
+<ul class="tiles"><?php $shared = array( 'menu', 'look', 'words', 'basket', 'community', 'production' ); foreach ( $pages as $k => $d ) : if ( in_array( $k, $shared, true ) ) { continue; } $n = count( section_order( $k ) ); ?><li><a href="<?= e( url( 'admin/pages/' . $k ) ) ?>"><b><?= e( $d[0] ) ?></b><small><?= $n ?> section<?= 1 === $n ? '' : 's' ?></small></a></li><?php endforeach; ?></ul>
+<h2>Parts shared by many pages</h2>
+<ul class="tiles"><?php foreach ( $shared as $k ) : ?><li><a href="<?= e( url( 'admin/pages/' . $k ) ) ?>"><b><?= e( $pages[ $k ][0] ) ?></b><small><?= e( implode( ', ', array_map( function ( $s ) { return $s[0]; }, array_slice( $pages[ $k ][2], 0, 3 ) ) ) ) ?></small></a></li><?php endforeach; ?></ul>
+<?php if ( type_access( 'page' ) ) : $own = rows( "SELECT id, title, slug, status FROM content WHERE type='page' ORDER BY title" ); ?><h2>Your own pages</h2>
+<?php if ( $own ) : ?><ul class="tiles"><?php foreach ( $own as $c ) : ?><li><a href="<?= e( url( 'admin/edit/page/' . $c['id'] ) ) ?>"><b><?= e( $c['title'] ) ?></b><small><?= 'published' === $c['status'] ? 'On the website' : 'Hidden' ?></small></a></li><?php endforeach; ?></ul><?php endif; ?>
+<p><a class="btn btn--line" href="<?= e( url( 'admin/edit/page/new' ) ) ?>">Add a new page</a></p><p class="help">For example a privacy notice or terms. After you publish it, add it to a menu under <a href="<?= e( url( 'admin/pages/menu' ) ) ?>">Menus and footer</a>.</p><?php endif; ?>

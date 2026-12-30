@@ -1,0 +1,4 @@
+<p class="lead">For page wording, menus, logo and colours, go to <a href="<?= e( url( 'admin/pages' ) ) ?>">Pages</a>.</p>
+<nav class="tabs" data-tabs aria-label="Settings"><?php foreach ( array_keys( settings_groups() ) as $t ) : ?><a href="#<?= e( slugify( $t ) ) ?>"><?= e( $t ) ?></a><?php endforeach; ?></nav>
+<?= form_open( url( 'admin/settings' ), 'edit edit--one' ) ?><div class="edit-main"><?php foreach ( settings_groups() as $t => $g ) : ?><section id="<?= e( slugify( $t ) ) ?>"><h2><?= e( $t ) ?></h2><div class="grid"><?php foreach ( $g as $k => $f ) { field( $k, $f, setting( $k ) ); } ?></div></section><?php endforeach; ?><p class="stick"><button class="btn">Save settings</button></p></div>
+<datalist id="addresses"><?php foreach ( address_list() as $u => $l ) : ?><option value="<?= e( $u ) ?>"><?= e( $l ) ?></option><?php endforeach; ?></datalist></form>

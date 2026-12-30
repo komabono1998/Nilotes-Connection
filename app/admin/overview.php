@@ -1,0 +1,18 @@
+<?php $me = user(); $h = (int) date( 'G' ); $wait = waiting(); $pins = pins(); $go = starts();
+$title = ( $h < 12 ? 'Good morning' : ( $h < 17 ? 'Good afternoon' : 'Good evening' ) ) . ', ' . strtok( $me['name'], ' ' ); $GLOBALS['head_title'] = $title; $GLOBALS['head_sub'] = date( 'l j F Y' );
+$paid = "SELECT COALESCE(SUM(total),0) FROM orders WHERE status='paid' AND paid_at>=? AND paid_at<?"; $tick = "SELECT COUNT(*) FROM tickets WHERE status<>'void' AND created>=? AND created<?"; $sign = 'SELECT COUNT(*) FROM leads WHERE created>=? AND created<?';
+$a = can( 'orders' ) ? in_days( $paid, 30 ) : 0; $b = can( 'bookings' ) ? in_days( $tick, 30 ) : 0; $s = can( 'leads' ) ? in_days( $sign, 30 ) : 0;
+$mine = array_filter( array_keys( types() ), 'type_access' ); $live = 0; foreach ( $mine as $t ) { $live += (int) val( "SELECT COUNT(*) FROM content WHERE type=? AND status='published'", array( $t ) ); }
+$v = can( 'pages' ) ? visits_sum( 'visit', 30 ) : 0;
+stats( array(
+	can( 'pages' ) ? array( number_format( $v ), 'Visits, last 30 days', versus( $v, visits_sum( 'visit', 60, 30 ) ), 'visitors' ) : null,
+	can( 'orders' ) ? array( ugx( $a ), 'Sales, last 30 days', versus( $a, in_days( $paid, 60, 30 ), 'ugx' ), 'area/shop' ) : null,
+	can( 'bookings' ) ? array( number_format( $b ), 'Tickets booked, last 30 days', versus( $b, in_days( $tick, 60, 30 ) ), 'area/events' ) : null,
+	can( 'leads' ) ? array( number_format( $s ), 'Sign-ups and enquiries, last 30 days', versus( $s, in_days( $sign, 60, 30 ) ), 'area/messages' ) : null,
+	$mine ? array( number_format( $live ), 'Items on the website', 'Communities, events, books and more', isset( nav_tree()['content'] ) ? 'area/content' : '' ) : null,
+) ); ?>
+<section class="quick" data-pins><div class="row-head"><h2>Quick links</h2><button type="button" class="plain" data-pinedit aria-pressed="false">Change</button></div>
+<ul class="doings"><?php foreach ( $pins as $x ) : ?><li><a href="<?= e( url( 'admin/' . $x[0] ) ) ?>"><?= icon( pin_icon( $x[0] ) ) ?><span><?= e( $x[1] ) ?></span></a><button type="button" class="unpin" data-pin="<?= e( $x[0] ) ?>" data-label="<?= e( $x[1] ) ?>" aria-label="Remove <?= e( $x[1] ) ?> from quick links"><?= icon( 'close' ) ?></button></li><?php endforeach; ?><li class="add-pin"><button type="button" data-find="pin"><?= icon( 'plus' ) ?><span>Add a link</span></button></li></ul><p class="help">You can also press the star at the top of any screen.</p></section>
+<div class="duo"><div><?php trend(); $ev = type_access( 'event' ) || can( 'bookings' ) ? next_events( 4 ) : array(); if ( $ev ) : ?><section class="card"><div class="row-head"><h2>Next events</h2><a href="<?= e( url( 'admin/area/events' ) ) ?>">All about events</a></div><?php event_rows( $ev ); ?></section><?php endif; $new = latest( 7 ); if ( $new ) : ?><section class="card"><h2>Latest activity</h2><?php latest_rows( $new ); ?></section><?php endif; ?></div>
+<div><section class="card needs"><h2>Needs your attention</h2><?php if ( $wait ) : ?><ul class="feed"><?php foreach ( $wait as $x ) : ?><li><a href="<?= e( url( 'admin/' . $x[0] ) ) ?>"><b class="num"><?= (int) $x[1] ?></b><span><?= e( $x[2] ) ?></span><?= icon( 'right' ) ?></a></li><?php endforeach; ?></ul><?php else : ?><p class="calm"><?= icon( 'shield' ) ?> Nothing is waiting for you.</p><?php endif; ?></section>
+<?php if ( $go ) : ?><section class="card"><h2>Start something new</h2><ul class="links"><?php foreach ( array_slice( $go, 0, 6 ) as $x ) : ?><li><a href="<?= e( url( 'admin/' . $x[0] ) ) ?>"><?= icon( $x[2] ) ?><?= e( $x[1] ) ?></a></li><?php endforeach; ?></ul></section><?php endif; if ( can( 'settings' ) ) { launch_card( false ); } ?></div></div>

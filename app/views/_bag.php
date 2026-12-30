@@ -1,0 +1,3 @@
+<?php /** The carrier bag at the foot of the shop floor. pages.js drops things into it; without it this is a link to the basket. */ $lines = basket_lines(); $n = array_sum( array_column( $lines, 'qty' ) ); ?>
+<div class="bag" data-bag data-n="<?= (int) $n ?>"><div class="wrap bag-in"><?php bag_art( $lines ); ?>
+<p class="bag-say" role="status"><b><?= $n ? $n . ( 1 === $n ? ' item' : ' items' ) . ' in your basket' : 'Your basket is empty' ?></b><span><?= $n ? 'Total: ' . e( money( array_sum( array_column( $lines, 'total' ) ) ) ) : 'Drag something in, or press Add to basket.' ?></span></p><a class="btn" href="<?= e( url( 'basket/' ) ) ?>"<?= $n ? '' : ' hidden' ?>>Go to basket</a></div></div>

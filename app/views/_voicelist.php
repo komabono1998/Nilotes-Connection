@@ -1,0 +1,1 @@
+<ul class="voice-list"><?php foreach ( $shows as $c ) : ?><li data-sign="<?= e( f( $c, 'plate', 'sound' ) ) ?>"><a href="<?= e( link_to( $c ) ) ?>"><?= e( $c['title'] ) ?></a><p><?= e( $c['excerpt'] ) ?></p><?php if ( $c['image'] ) { echo '<span class="voice-photo" aria-hidden="true">' . img( $c['image'] ) . '</span>'; } ?></li><?php endforeach; ?></ul>

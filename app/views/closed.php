@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Nilotes Connection</title><link rel="icon" href="<?= e( asset( 'icon.png' ) ) ?>" type="image/png"><link rel="stylesheet" href="<?= e( asset( 'site.css' ) ) ?>"><link rel="stylesheet" href="<?= e( asset( 'pages.css' ) ) ?>"><?= look_css() ?></head>
+<body class="shut"><main><div class="<?= mark_class() ?>"><?= mark() ?></div><h1>We will be back soon.</h1><div class="prose"><?= text( setting( 'closed_text', 'The website is closed for a short while. Please come back later.' ) ) ?></div></main></body></html>

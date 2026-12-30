@@ -1,0 +1,2 @@
+<?php $title = 'Articles'; sec( 'articles.head' ); head_block( w( 'articles.head.title' ), w( 'articles.head.lead' ), array(), '', w( 'articles.head.photo' ) ); sec_end(); sec( 'articles.list' ); $l = items( 'article' ); ?>
+<section class="pad pad--top0"><div class="wrap"><?php if ( $l ) : ?><ul class="stories"><?php array_map( 'story_card', $l ); ?></ul><?php else : ?><p class="soon-line"><?= inline( w( 'articles.list.none' ) ) ?></p><?php endif; ?></div></section><?php sec_end(); ?><?php sections_out( 'articles' ); ?>
