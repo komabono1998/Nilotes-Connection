@@ -162,7 +162,7 @@ function event_open( $c ) {
 	return is_public( $c ) && 'open' === f( $c, 'booking', 'soon' ) && ! event_over( $c );
 }
 function when( $c ) {
-	return event_time( $c ) ? date( 'l j F Y, g:i a', event_time( $c ) ) : f( $c, 'date_text', 'Date to be confirmed' );
+	return event_time( $c ) ? date( 'l j F Y, g:i a', event_time( $c ) ) : f( $c, 'date_text', t( 'Date to be confirmed' ) );
 }
 function max_qty( $c ) {
 	return 'event' === $c['type'] ? max( 1, (int) f( $c, 'max_qty', 10 ) ) : 20;

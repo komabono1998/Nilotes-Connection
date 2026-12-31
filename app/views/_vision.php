@@ -1,5 +1,5 @@
 <?php /** Vision and mission on one stage. A sun slides between them; without JavaScript both sides are open. */ ?>
-<section class="vmx is-vision" id="vision" data-vmx aria-label="Our vision and mission">
+<section class="vmx is-vision" id="vision" data-vmx aria-label="<?= we( 'story.vision.v_title' ) ?>">
 	<div class="vmx-p vmx-v">
 		<svg class="head-bg" viewBox="150 470 330 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><?= terrain( 'dark' ) ?></svg>
 		<svg class="vmx-sun" data-sun viewBox="-430 -430 860 430" aria-hidden="true"><?= rays() ?><circle r="292"/></svg>
@@ -14,7 +14,7 @@
 		<svg class="vmx-sun" data-sun viewBox="-430 -430 860 430" aria-hidden="true"><?= rays() ?><circle r="292"/></svg>
 		<h2 class="vmx-tab"><button type="button" aria-expanded="true" aria-controls="vmx-m" data-side="mission"><span><?= we( 'story.vision.m_title' ) ?></span></button></h2>
 		<div class="vmx-in" id="vmx-m">
-			<p class="vmx-verbs">To <?= and_list( array_column( w( 'story.vision.m_verbs' ), 'word' ), function ( $x, $after ) { return '<span data-verb>' . e( $x ) . ( ', ' === $after ? ',</span> ' : '</span>' . $after ); } ) ?></p>
+			<p class="vmx-verbs"><?= we( 'story.vision.m_to' ) ?> <?= and_list( array_column( w( 'story.vision.m_verbs' ), 'word' ), function ( $x, $after ) { return '<span data-verb>' . e( $x ) . ( ', ' === $after ? ',</span> ' : '</span>' . $after ); } ) ?></p>
 			<p class="vmx-end"><?= we( 'story.vision.m_mid' ) ?></p>
 			<ul class="vmx-how"><?= and_list( array_column( w( 'story.vision.m_how' ), 'word' ), function ( $x, $after ) { return '<li>' . e( $x ) . '<i>' . ( $after ? $after : '.' ) . '</i></li>'; } ) ?></ul>
 		</div>

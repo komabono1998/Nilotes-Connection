@@ -18,6 +18,7 @@ If photographs are slow, switch on image support: XAMPP Control Panel, Apache, C
 | Menus, drop-downs, newsletter band, footer | Menus and footer |
 | Logo, colours, search description, sharing picture | Logo and colours |
 | Thank-you messages, first line of customer emails | Messages |
+| Buttons, form labels, error messages and other short words | Website, Buttons and small words |
 | Leadership team and governance | Pages, Our Story |
 | Contact details, social links, mobile money numbers, delivery, announcement, closing the site | Settings |
 | Create an event and its ticket types | Events |

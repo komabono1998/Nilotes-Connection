@@ -16,7 +16,7 @@ function sellable( $offer ) {
 }
 function from_price( $c ) {
 	$p = array_column( offers( $c['id'] ), 'price' );
-	return $p ? ( min( $p ) === max( $p ) ? money( $p[0] ) : 'From ' . money( min( $p ) ) ) : '';
+	return $p ? ( min( $p ) === max( $p ) ? money( $p[0] ) : t( 'From %s', money( min( $p ) ) ) ) : '';
 }
 
 function basket() {
@@ -65,14 +65,14 @@ function discount( $code, $lines ) {
 	}
 	$d = row( 'SELECT * FROM discounts WHERE code=? AND active=1 AND (ends IS NULL OR ends >= CURDATE()) AND (max_uses=0 OR used < max_uses)', array( strtoupper( $code ) ) );
 	if ( ! $d ) {
-		return array( 0, null, 'That discount code is not valid.' );
+		return array( 0, null, t( 'That discount code is not valid.' ) );
 	}
 	$base = 0;
 	foreach ( $lines as $l ) {
 		$base += ! $d['content_id'] || (int) $d['content_id'] === $l['item']['id'] ? $l['total'] : 0;
 	}
 	if ( ! $base ) {
-		return array( 0, null, 'That code does not apply to anything in your basket.' );
+		return array( 0, null, t( 'That code does not apply to anything in your basket.' ) );
 	}
 	return array( (int) ( 'percent' === $d['kind'] ? floor( $base * min( 100, $d['amount'] ) / 100 ) : min( $base, $d['amount'] ) ), $d, '' );
 }
@@ -80,10 +80,10 @@ function discount( $code, $lines ) {
 function payment_methods() {
 	$m = array();
 	if ( setting( 'momo_mtn' ) ) {
-		$m['mtn'] = array( 'MTN Mobile Money', 'We show you where to send the money. Your order is confirmed once we see the payment.' );
+		$m['mtn'] = array( t( 'MTN Mobile Money' ), t( 'We show you where to send the money. Your order is confirmed once we see the payment.' ) );
 	}
 	if ( setting( 'momo_airtel' ) ) {
-		$m['airtel'] = array( 'Airtel Money', 'We show you where to send the money. Your order is confirmed once we see the payment.' );
+		$m['airtel'] = array( t( 'Airtel Money' ), t( 'We show you where to send the money. Your order is confirmed once we see the payment.' ) );
 	}
 	if ( is_local() ) {
 		$m['test'] = array( 'Test payment (this computer only)', 'No money moves. This lets you try the whole journey.' );
@@ -103,12 +103,12 @@ function place_order( $lines, $who, $o = array() ) {
 		$sub = 0;
 		foreach ( $lines as $l ) {
 			if ( $l['qty'] < 1 || $l['qty'] > max_qty( $l['item'] ) ) {
-				throw new RuntimeException( 'You can buy up to ' . max_qty( $l['item'] ) . ' at a time of ' . $l['item']['title'] . '.' );
+				throw new RuntimeException( t( 'You can buy up to %s at a time of %s.', max_qty( $l['item'] ), $l['item']['title'] ) );
 			}
 			// One conditional update per line, so two buyers can never take the same last place.
 			if ( ! q( 'UPDATE offers SET stock = stock - ? WHERE id=? AND active=1 AND price=? AND stock >= ?', array( $l['qty'], $l['offer']['id'], $l['offer']['price'], $l['qty'] ) )->rowCount() ) {
 				$left = (int) val( 'SELECT stock FROM offers WHERE id=?', array( $l['offer']['id'] ) );
-				throw new RuntimeException( $left > 0 ? 'Only ' . $left . ' left of ' . $l['item']['title'] . ', ' . $l['offer']['name'] . '.' : $l['item']['title'] . ', ' . $l['offer']['name'] . ' is sold out.' );
+				throw new RuntimeException( $left > 0 ? t( 'Only %s left of %s.', $left, $l['item']['title'] . ', ' . $l['offer']['name'] ) : t( '%s is sold out.', $l['item']['title'] . ', ' . $l['offer']['name'] ) );
 			}
 			$sub += $l['total'];
 		}
@@ -117,11 +117,11 @@ function place_order( $lines, $who, $o = array() ) {
 			throw new RuntimeException( $err );
 		}
 		if ( $d && ! q( 'UPDATE discounts SET used = used + 1 WHERE id=? AND (max_uses=0 OR used < max_uses)', array( $d['id'] ) )->rowCount() ) {
-			throw new RuntimeException( 'That discount code has just been used up.' );
+			throw new RuntimeException( t( 'That discount code has just been used up.' ) );
 		}
 		$fee   = $o['delivery'] ? (int) $o['delivery']['price'] : 0;
 		$total = $sub - $off + $fee;
-		$hold  = in_array( $o['method'], array( 'mtn', 'airtel' ), true ) ? 86400 : 1800;
+		$hold  = in_array( $o['method'], array( 'mtn', 'airtel' ), true ) ? 3600 * min( 336, max( 1, (int) setting( 'hold_hours', 24 ) ) ) : 1800;
 		$id    = insert( 'orders', array( 'token' => code( 32 ), 'name' => $who['name'], 'email' => $who['email'], 'phone' => $who['phone'], 'address' => $o['address'], 'delivery' => $o['delivery']['name'] ?? '', 'delivery_fee' => $fee, 'subtotal' => $sub, 'discount_code' => $d['code'] ?? '', 'discount' => $off, 'total' => $total, 'method' => $total ? $o['method'] : 'free', 'optin' => empty( $who['optin'] ) ? 0 : 1, 'expires' => date( 'Y-m-d H:i:s', time() + $hold ), 'created' => now() ) );
 		foreach ( $lines as $l ) {
 			insert( 'order_items', array( 'order_id' => $id, 'offer_id' => $l['offer']['id'], 'content_id' => $l['item']['id'], 'type' => $l['item']['type'], 'name' => $l['item']['title'] . ', ' . $l['offer']['name'], 'price' => $l['offer']['price'], 'qty' => $l['qty'] ) );

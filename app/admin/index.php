@@ -137,6 +137,9 @@ switch ( $p1 ) {
 	case 'pages':
 		require __DIR__ . '/pages.php';
 		break;
+	case 'labels':
+		need( 'pages' );
+		page( 'labels', array( 'title' => 'Buttons and small words' ) );
 	case 'media':
 		require __DIR__ . '/media.php';
 		break;

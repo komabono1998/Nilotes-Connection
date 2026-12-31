@@ -26,6 +26,11 @@ if ( get( 'all' ) ) {
 			}
 		}
 	}
+	if ( can( 'pages' ) ) {
+		foreach ( label_groups() as $k => $g ) {
+			$add( 'labels#' . $k, 'Small words: ' . $g[0], implode( ', ', $g[1] ), 'craft' );
+		}
+	}
 	if ( can( 'settings' ) ) {
 		foreach ( settings_groups() as $t => $g ) {
 			$add( 'settings#' . slugify( $t ), 'Settings: ' . $t, implode( ', ', array_map( function ( $f ) { return $f[0]; }, $g ) ), 'cog' );

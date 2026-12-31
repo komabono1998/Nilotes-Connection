@@ -1,5 +1,5 @@
 <?php $title = $c['title']; $desc = $c['excerpt']; $share = $c['image']; ?>
-<?php head_block( $c['title'], $c['excerpt'], array( 'Stories & Media' => 'stories-media/' ) ); ?>
+<?php head_block( $c['title'], $c['excerpt'], array( t( 'Stories & Media' ) => 'stories-media/' ) ); ?>
 <?php $shows = items( 'production' ); $at = (int) array_search( $c['id'], array_column( $shows, 'id' ), true ); if ( $at > 6 ) { $shows = array_merge( array( $c ), array_slice( $shows, 0, 6 ) ); $at = 0; } $shows = array_slice( $shows, 0, 7 ); ?>
 <section class="voice voice--page" data-voice data-start="<?= $at ?>" data-tone="0"><div class="wrap"><div class="voice-in"><div><h2><?= we( 'production.words.more' ) ?></h2><?php require __DIR__ . '/_voicelist.php'; ?></div><div class="voice-stage" aria-hidden="true"><canvas></canvas><div class="voice-say"><p></p><a class="btn" tabindex="-1" href="#"></a></div></div></div></div></section>
 <section class="pad"><div class="wrap"><?php video( f( $c, 'trailer' ), $c['title'] ); ?><div class="prose"><?= text( $c['body'] ) ?></div><h2 class="big"><?= we( 'production.words.episodes' ) ?></h2>

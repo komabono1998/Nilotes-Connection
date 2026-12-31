@@ -1,1 +1,1 @@
-<?php $title = 'Your ticket'; $private = true; $single = true; ?><section class="pad"><div class="wrap"><h1>Your ticket</h1><?php show_flash( 'ticket' ); ?><ul class="tickets"><?php require __DIR__ . '/_ticket.php'; ?></ul></div></section>
+<?php $title = t( 'Your ticket' ); $private = true; $single = true; ?><section class="pad"><div class="wrap"><h1><?= t( 'Your ticket' ) ?></h1><?php show_flash( 'ticket' ); ?><ul class="tickets"><?php require __DIR__ . '/_ticket.php'; ?></ul></div></section>

@@ -8,7 +8,7 @@ $sign = array(
 	'echo'      => 'M8 11h48v33H30L18 55V44H8zM18 23h28M18 32h17',
 	'place'     => 'M7 30L32 9l25 21M14 25v30h36V25M26 55V39h12v16',
 ); ?>
-<section class="prog" data-prog aria-label="Productions"><div class="prog-stage"><ul><?php foreach ( $shows as $i => $c ) : $k = f( $c, 'plate', 'sound' ); ?>
+<section class="prog" data-prog aria-label="<?= t( 'Productions' ) ?>"><div class="prog-stage"><ul><?php foreach ( $shows as $i => $c ) : $k = f( $c, 'plate', 'sound' ); ?>
 	<li class="prog-one tone-<?= $i % 6 ?>"><div class="prog-text"><h2><a href="<?= e( link_to( $c ) ) ?>"><?= e( $c['title'] ) ?></a></h2><p><?= e( $c['excerpt'] ) ?></p></div>
 	<span class="prog-sign" aria-hidden="true"><?php if ( $c['image'] ) { echo img( $c['image'] ); } else { ?><svg viewBox="0 0 64 64"><path pathLength="1" d="<?= $sign[ $k ] ?? $sign['place'] ?>"/></svg><?php } ?></span></li><?php endforeach; ?></ul>
 	<svg class="prog-sun" viewBox="-460 -460 920 920" aria-hidden="true"><?= rays() ?><circle r="292"/></svg></div></section>

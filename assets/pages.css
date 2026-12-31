@@ -244,3 +244,5 @@ p:empty,small:empty{display:none}
 .lib-do{display:grid;gap:8px}.lib-do .btn{width:100%;text-align:center;min-height:44px;display:grid;place-items:center}
 .buy .btn,.talk-send .btn{width:100%}
 }
+.foot-legal{padding-bottom:12px}.foot .foot-credit{max-width:1360px;margin:0 auto;padding-block:0 28px;font-size:.93rem;line-height:1.5;color:var(--sand)}.foot-credit a{display:inline-block;padding:10px 0;font-weight:600;white-space:nowrap}.foot-credit span{margin:0 6px}
+@media(max-width:559px){.foot-credit span{display:none}.foot-credit a{display:block;width:max-content}}

@@ -1,5 +1,5 @@
 <?php /** The partner enquiry: one plain form beside a sun that lights up as it is filled in. pages.js turns the list of subjects into buttons and checks each answer; without JavaScript it is an ordinary form. Needs $ways and $about. */
-$pre = $about ? 'About the ' . $about . ' page' . ( get( 'part' ) ? ', ' . get( 'part' ) : '' ) . ': ' : ''; ?>
+$pre = $about ? t( 'About the %s page', $about ) . ( get( 'part' ) ? ', ' . get( 'part' ) : '' ) . ': ' : ''; ?>
 <section class="talk" id="partner" data-talk>
 	<div class="talk-side"><h2 class="big"><?= we( 'partners.talk.title' ) ?></h2><p><?= we( 'partners.talk.text' ) ?></p>
 		<svg class="talk-sun" viewBox="-460 -460 920 460" aria-hidden="true"><?= rays() ?><circle r="292"/><text y="-88"></text></svg></div>

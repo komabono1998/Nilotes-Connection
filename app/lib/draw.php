@@ -7,7 +7,7 @@ function xy( $lat, $lng ) {
 
 /** $o: view, land, countries, only (ids), current (id), label, class */
 function map( $o = array() ) {
-	$o   = $o + array( 'view' => '130 325 285 450', 'land' => false, 'countries' => false, 'points' => true, 'current' => 0, 'label' => 'Map of the Nile and the homelands of the communities on this site', 'class' => '', 'fit' => 'xMidYMid meet' );
+	$o   = $o + array( 'view' => '130 325 285 450', 'land' => false, 'countries' => false, 'points' => true, 'current' => 0, 'label' => t( 'Map of the Nile and the homelands of the communities on this site' ), 'class' => '', 'fit' => 'xMidYMid meet' );
 	$geo = require __DIR__ . '/geo.php';
 	if ( empty( $o['bare'] ) ) {
 		echo '<svg class="map ' . e( $o['class'] ) . '" viewBox="' . e( $o['view'] ) . '" preserveAspectRatio="' . e( $o['fit'] ) . '" role="group" aria-label="' . e( $o['label'] ) . '">';
@@ -28,7 +28,7 @@ function map( $o = array() ) {
 		foreach ( array( 'Sudan' => array( 13.2, 30 ), 'South Sudan' => array( 6.6, 28.2 ), 'Ethiopia' => array( 8.6, 38.3 ), 'Uganda' => array( .75, 31.35 ), 'Kenya' => array( .6, 38 ), 'Tanzania' => array( -5.4, 33.6 ) ) as $n => $p ) {
 			list( $x, $y ) = xy( $p[0], $p[1] );
 			if ( $fits( $x - 20, $x + 20, $y ) ) {
-				echo '<text class="map-country" x="' . $x . '" y="' . $y . '">' . e( $n ) . '</text>';
+				echo '<text class="map-country" x="' . $x . '" y="' . $y . '">' . e( t( $n ) ) . '</text>';
 			}
 		}
 	}
@@ -129,7 +129,7 @@ function rays( $class = 'rays' ) {
 function logo( $label = true ) {
 	static $n = 0;
 	$n++;
-	return '<svg class="logo" data-sun viewBox="-440 -566 880 660"' . ( $label ? ' role="img" aria-label="Nilotes Connection"' : ' aria-hidden="true"' ) . '><clipPath id="logo' . $n . '"><rect x="-500" y="-600" width="1000" height="632"/></clipPath><g clip-path="url(#logo' . $n . ')">' . rays() . '</g><image href="' . e( asset( 'emblem.webp' ) ) . '" x="-305" y="-564" width="615" height="660"/></svg>';
+	return '<svg class="logo" data-sun viewBox="-440 -566 880 660"' . ( $label ? ' role="img" aria-label="' . e( site_name() ) . '"' : ' aria-hidden="true"' ) . '><clipPath id="logo' . $n . '"><rect x="-500" y="-600" width="1000" height="632"/></clipPath><g clip-path="url(#logo' . $n . ')">' . rays() . '</g><image href="' . e( asset( 'emblem.webp' ) ) . '" x="-305" y="-564" width="615" height="660"/></svg>';
 }
 /** Half a sun rising, as a background shape. */
 function sun_bg() {

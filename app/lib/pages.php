@@ -94,6 +94,7 @@ function site_pages() {
 				'v_aims'  => array( 'Vision, three aims', 'list', $rows( array( 'strong', 'rest' ), array( array( 'preserving', 'the heritage,' ), array( 'amplifying', 'the voices and' ), array( 'advancing', 'the creative, intellectual and social contribution' ) ) ), '', 'cols' => array( 'strong' => 'Word in bold', 'rest' => 'Rest of the line' ), 'fixed' => 1, 'one' => 'aim' ),
 				'v_end'   => array( 'Vision, last part', 'para', 'of Nilotic peoples across generations and around the world.' ),
 				'm_title' => array( 'Second heading', 'line', 'Our mission' ),
+				'm_to'    => array( 'Mission, the word before the verbs', 'line', 'To' ),
 				'm_verbs' => array( 'Mission, the verbs after “To”', 'list', $rows( array( 'word' ), array( array( 'connect' ), array( 'document' ), array( 'preserve' ), array( 'celebrate' ), array( 'advance' ) ) ), 'Commas and “and” are added for you.', 'cols' => array( 'word' => 'Verb' ), 'min' => 2, 'max' => 6, 'one' => 'verb' ),
 				'm_mid'   => array( 'Mission, middle part', 'line', 'Nilotic heritage through' ),
 				'm_how'   => array( 'Mission, how', 'list', $rows( array( 'word' ), array( array( 'research' ), array( 'storytelling' ), array( 'education' ), array( 'cultural experiences' ), array( 'creative enterprise' ), array( 'community collaboration' ) ) ), 'Commas and “and” are added for you.', 'cols' => array( 'word' => 'Words' ), 'min' => 2, 'max' => 8, 'one' => 'line' ),
@@ -247,6 +248,8 @@ function site_pages() {
 				't3'   => array( 'Third column heading', 'line', 'Take part' ),
 				'l3'   => array( 'Third column', 'list', $rows( array( 'label', 'to' ), array( array( 'Events', 'experiences/' ), array( 'ROOTED festival', 'festival/' ), array( 'Shop', 'shop/' ), array( 'Basket', 'basket/' ) ) ), '', 'cols' => array( 'label' => 'Words', 'to' => array( 'Opens', 'to' ) ), 'one' => 'link' ),
 				'legal' => array( 'Name in the copyright line', 'line', 'Nilotes Connection' ),
+				'credit' => array( 'Website credit', 'line', 'Designed and maintained by BONO TECHNOLOGIES', 'The last line of every page. Empty both boxes to remove it.', 'empty' => 1 ),
+				'creditphone' => array( 'Phone number in the credit', 'line', '+256779712990', '', 'empty' => 1 ),
 			), 'note' => 'The phone number, address and social links come from Settings.' ),
 		), 'plain' => 1, 'about' => 'These appear on every page.' ),
 		'look' => array( 'Logo and colours', '', array(
@@ -262,6 +265,7 @@ function site_pages() {
 				'ivory'      => array( 'Ivory: page background and light text', 'colour', '#FBF5EC', '', 'on' => 'night' ),
 			), 'note' => 'The map pictures and the official logo keep their own colours.' ),
 			'share'  => array( 'Search engines and sharing', array(
+				'name'  => array( 'The website’s name', 'line', 'Nilotes Connection', 'Shown in the browser tab, in shared links and as the sender of emails.' ),
 				'title' => array( 'Homepage title in search results', 'line', 'Nilotes Connection. Rooted in culture, connected to the world.' ),
 				'desc'  => array( 'Description in search results', 'para', 'A home for Nilotic heritage: communities, stories, events, books and the ROOTED festival.' ),
 				'image' => array( 'Picture when a page is shared', 'media', '', 'About 1200 by 630 pixels. Pages with their own photograph use that instead.' ),
@@ -327,7 +331,7 @@ function href( $to ) {
 /** May this field be left empty? Texts and buttons may: they then disappear from the page. */
 function may_be_empty( $key ) {
 	$f = site_fields()[ $key ];
-	return in_array( $f[1], array( 'para', 'long' ), true ) || isset( site_fields()[ $key . '_to' ] );
+	return ! empty( $f['empty'] ) || in_array( $f[1], array( 'para', 'long' ), true ) || isset( site_fields()[ $key . '_to' ] );
 }
 /** A button or link whose words and address staff can change. */
 function wbtn( $key, $class = 'btn' ) {

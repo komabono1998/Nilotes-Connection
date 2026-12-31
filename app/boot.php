@@ -15,6 +15,7 @@ define( 'BASE', $base );
 
 require __DIR__ . '/lib/db.php';
 require __DIR__ . '/lib/helpers.php';
+require __DIR__ . '/lib/labels.php';
 require __DIR__ . '/lib/fields.php';
 require __DIR__ . '/lib/content.php';
 require __DIR__ . '/lib/pages.php';

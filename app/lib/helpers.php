@@ -100,7 +100,7 @@ function save_setting( $k, $v ) {
 }
 
 function money( $n ) {
-	return (int) $n > 0 ? 'UGX ' . number_format( (int) $n ) : 'Free';
+	return (int) $n > 0 ? t( 'UGX %s', number_format( (int) $n ) ) : t( 'Free' );
 }
 function code( $len ) {
 	$abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';

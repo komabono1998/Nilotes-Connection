@@ -16,7 +16,7 @@ function nav_menu( $section ) {
 /** The logo at the top of every page. Staff can replace it in Site settings; a replacement sits on white. */
 function mark() {
 	$own = media_url( (int) setting( 'logo', 0 ) );
-	return $own ? '<img src="' . e( $own ) . '" alt="Nilotes Connection">' : logo();
+	return $own ? '<img src="' . e( $own ) . '" alt="' . e( site_name() ) . '">' : logo();
 }
 function mark_class() {
 	return 'mark' . ( media_url( (int) setting( 'logo', 0 ) ) ? ' mark--own' : '' );
@@ -31,7 +31,7 @@ function head_block( $title, $lead = '', $trail = array(), $extra = '', $photo =
 	$n = crc32( $title ) % 4;
 	echo $pic ? '<header class="head head--photo">' . $pic . '<div class="wrap">' : '<header class="head" data-lamp><svg class="head-bg" viewBox="' . array( '40 440 420 130', '10 560 420 130', '120 400 380 120', '60 620 400 130' )[ $n ] . '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' . terrain( 'dark' ) . '</svg><svg class="head-bg head-lit" viewBox="' . array( '40 440 420 130', '10 560 420 130', '120 400 380 120', '60 620 400 130' )[ $n ] . '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' . terrain( 'clay' ) . '</svg>' . sun_bg() . '<div class="wrap">';
 	if ( $trail ) {
-		echo '<nav class="crumb" aria-label="You are here"><a href="' . e( url() ) . '">Home</a>';
+		echo '<nav class="crumb" aria-label="' . t( 'You are here' ) . '"><a href="' . e( url() ) . '">' . t( 'Home' ) . '</a>';
 		foreach ( $trail as $l => $u ) {
 			echo '<a href="' . e( url( $u ) ) . '">' . e( $l ) . '</a>';
 		}
@@ -49,7 +49,7 @@ function intro_of( $key ) {
 }
 function event_price( $c ) {
 	$b = f( $c, 'booking', 'soon' );
-	return event_over( $c ) ? 'Past event' : ( 'cancelled' === $b ? 'Cancelled' : ( 'closed' === $b ? 'Booking closed' : ( 'soon' === $b || ! offers( $c['id'] ) ? 'Booking opens soon' : from_price( $c ) ) ) );
+	return event_over( $c ) ? t( 'Past event' ) : ( 'cancelled' === $b ? t( 'Cancelled' ) : ( 'closed' === $b ? t( 'Booking closed' ) : ( 'soon' === $b || ! offers( $c['id'] ) ? t( 'Booking opens soon' ) : from_price( $c ) ) ) );
 }
 function event_row( $c ) {
 	$t = event_time( $c );
@@ -60,24 +60,24 @@ function event_row( $c ) {
 		$v = array( array( 'clay', '300 420 130 80' ), array( 'dark', '180 600 130 80' ), array( 'light', '280 640 130 80' ), array( 'dark', '290 470 130 80' ) )[ $c['id'] % 4 ];
 		echo '<svg viewBox="' . $v[1] . '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' . terrain( $v[0] ) . '</svg>';
 	}
-	echo '<span class="event-date">' . ( $t ? '<b>' . date( 'j', $t ) . '</b>' . date( 'M Y', $t ) : e( f( $c, 'date_text', 'Date to follow' ) ) ) . '</span></span><span class="event-main"><span class="tag">' . e( f( $c, 'kind', 'Event' ) ) . '</span><strong>' . e( $c['title'] ) . '</strong><span class="event-text">' . e( $c['excerpt'] ) . '</span><span class="event-side"><span>' . icon( 'pin' ) . e( f( $c, 'city', f( $c, 'venue' ) ) ) . '</span><span>' . icon( 'ticket' ) . e( event_price( $c ) ) . '</span></span></span></a></li>';
+	echo '<span class="event-date">' . ( $t ? '<b>' . date( 'j', $t ) . '</b>' . date( 'M Y', $t ) : e( f( $c, 'date_text', t( 'Date to follow' ) ) ) ) . '</span></span><span class="event-main"><span class="tag">' . e( f( $c, 'kind', t( 'Event' ) ) ) . '</span><strong>' . e( $c['title'] ) . '</strong><span class="event-text">' . e( $c['excerpt'] ) . '</span><span class="event-side"><span>' . icon( 'pin' ) . e( f( $c, 'city', f( $c, 'venue' ) ) ) . '</span><span>' . icon( 'ticket' ) . e( event_price( $c ) ) . '</span></span></span></a></li>';
 }
 /** One event as a printed ticket. The stub is a link to the booking form; site.js lets it be torn off. */
 function pass_card( $c ) {
 	$t = event_time( $c ); $live = event_open( $c ) && array_filter( offers( $c['id'] ), function ( $o ) { return $o['stock'] > 0; } );
 		$list = ! $live && event_open( $c ) && offers( $c['id'] ) && f( $c, 'waitlist' );
-		$do = $live ? 'Tear off to book' : ( 'cancelled' === f( $c, 'booking' ) ? 'Cancelled' : ( event_open( $c ) && offers( $c['id'] ) ? ( $list ? 'Fully booked: join the waiting list' : 'Fully booked' ) : 'See details' ) ); ?>
+		$do = $live ? t( 'Tear off to book' ) : ( 'cancelled' === f( $c, 'booking' ) ? t( 'Cancelled' ) : ( event_open( $c ) && offers( $c['id'] ) ? ( $list ? t( 'Fully booked: join the waiting list' ) : t( 'Fully booked' ) ) : t( 'See details' ) ) ); ?>
 		<li class="pass"<?= $t ? ' data-day="' . date( 'Y-m-d', $t ) . '"' : '' ?>><div class="pass-main<?= $c['image'] ? ' has-photo' : '' ?>"><?php if ( $c['image'] ) : ?><span class="pass-photo"><?= img( $c['image'], '', true ) ?></span><?php endif; ?>
-			<div class="pass-text"><p class="pass-kind"><?= e( f( $c, 'kind', 'Event' ) ) ?></p><h3><a href="<?= e( link_to( $c ) ) ?>"><?= e( $c['title'] ) ?></a></h3><p><?= e( $c['excerpt'] ) ?></p></div>
-			<dl><?php foreach ( array( 'Where' => f( $c, 'city', f( $c, 'venue' ) ), 'Starts' => $t ? date( 'l, g:i a', $t ) : '', 'Price' => event_price( $c ) ) as $k => $v ) : if ( $v ) : ?><div><dt><?= $k ?></dt><dd><?= e( $v ) ?></dd></div><?php endif; endforeach; ?></dl></div>
-			<a class="pass-stub" draggable="false" href="<?= e( link_to( $c ) . ( $live || $list ? '#book' : '' ) ) ?>"<?= $live ? ' data-tear' : '' ?>><?php if ( $t ) : ?><span class="pass-day"><?= date( 'j', $t ) ?></span><span class="pass-month"><?= date( 'F Y', $t ) ?></span><?php else : ?><span class="pass-month"><?= e( f( $c, 'date_text', 'Date to follow' ) ) ?></span><?php endif; ?><span class="pass-do"><?= $do ?><span class="sr">: <?= e( $c['title'] ) ?></span></span></a></li>
+			<div class="pass-text"><p class="pass-kind"><?= e( f( $c, 'kind', t( 'Event' ) ) ) ?></p><h3><a href="<?= e( link_to( $c ) ) ?>"><?= e( $c['title'] ) ?></a></h3><p><?= e( $c['excerpt'] ) ?></p></div>
+			<dl><?php foreach ( array( t( 'Where' ) => f( $c, 'city', f( $c, 'venue' ) ), t( 'Starts' ) => $t ? date( 'l, g:i a', $t ) : '', t( 'Price' ) => event_price( $c ) ) as $k => $v ) : if ( $v ) : ?><div><dt><?= $k ?></dt><dd><?= e( $v ) ?></dd></div><?php endif; endforeach; ?></dl></div>
+			<a class="pass-stub" draggable="false" href="<?= e( link_to( $c ) . ( $live || $list ? '#book' : '' ) ) ?>"<?= $live ? ' data-tear' : '' ?>><?php if ( $t ) : ?><span class="pass-day"><?= date( 'j', $t ) ?></span><span class="pass-month"><?= date( 'F Y', $t ) ?></span><?php else : ?><span class="pass-month"><?= e( f( $c, 'date_text', t( 'Date to follow' ) ) ) ?></span><?php endif; ?><span class="pass-do"><?= $do ?><span class="sr">: <?= e( $c['title'] ) ?></span></span></a></li>
 <?php
 }
 function book_card( $c ) {
 	$a = f( $c, 'access', 'reference' );
 	echo '<li class="book"><a href="' . e( link_to( $c ) ) . '">';
 	cover( $c );
-	echo '<strong>' . e( $c['title'] ) . '</strong><span>' . e( f( $c, 'author' ) ) . '</span><span class="book-access">' . e( 'buy' === $a ? from_price( $c ) : ( 'free' === $a ? 'Read free' : 'Reference' ) ) . '</span></a></li>';
+	echo '<strong>' . e( $c['title'] ) . '</strong><span>' . e( f( $c, 'author' ) ) . '</span><span class="book-access">' . e( 'buy' === $a ? from_price( $c ) : ( 'free' === $a ? t( 'Read free' ) : t( 'Reference' ) ) ) . '</span></a></li>';
 }
 /** A shelf of books. site.js turns them spine-out, so that one can be pulled from the row; without it they are plain covers. */
 function shelf( $list ) {
@@ -87,7 +87,7 @@ function shelf( $list ) {
 		$tone = $c['image'] ? 'photo' : array( 'clay', 'dark', 'light', 'dark' )[ $c['id'] % 4 ];
 		echo '<li class="book vol vol--' . $tone . ( 'photo' === $tone ? ' vol--' . array( 'clay', 'dark', 'light', 'dark' )[ $c['id'] % 4 ] : '' ) . '" style="--h:' . ( 84 + ( $c['id'] * 37 ) % 17 ) . '%;--w:' . min( 76, 48 + ( mb_strlen( $c['title'] ) * 7 ) % 28 ) . 'px"><a href="' . e( link_to( $c ) ) . '"><span class="vol-box"><span class="vol-spine" aria-hidden="true"><b>' . e( $c['title'] ) . '</b></span><span class="vol-face">';
 		cover( $c );
-		echo '</span></span><span class="vol-info"><strong>' . e( $c['title'] ) . '</strong><span>' . e( f( $c, 'author' ) ) . '</span><span class="vol-more">' . e( $c['excerpt'] ) . '</span><span class="book-access">' . e( 'buy' === $a ? from_price( $c ) : ( 'free' === $a ? 'Read free' : 'Reference' ) ) . '</span></span></a>' . ( book_buttons( $c ) ? '<div class="vol-do" hidden>' . book_buttons( $c ) . '</div>' : '' ) . '</li>';
+		echo '</span></span><span class="vol-info"><strong>' . e( $c['title'] ) . '</strong><span>' . e( f( $c, 'author' ) ) . '</span><span class="vol-more">' . e( $c['excerpt'] ) . '</span><span class="book-access">' . e( 'buy' === $a ? from_price( $c ) : ( 'free' === $a ? t( 'Read free' ) : t( 'Reference' ) ) ) . '</span></span></a>' . ( book_buttons( $c ) ? '<div class="vol-do" hidden>' . book_buttons( $c ) . '</div>' : '' ) . '</li>';
 	}
 	echo '</ul><div class="shelf-say" aria-live="polite" hidden></div></div>';
 }
@@ -105,8 +105,8 @@ function book_links( $c ) {
 function book_buttons( $c, $size = false ) {
 	$l = book_links( $c );
 	$t = e( $c['title'] );
-	return ( $l['read'] ? '<a class="btn"' . ( $l['here'] ? ' data-pdf="' . $t . '"' : ' rel="noopener"' ) . ' href="' . e( $l['read'] ) . '" aria-label="Read ' . $t . '">Read</a> ' : '' )
-		. ( $l['pdf'] ? '<a class="btn btn--line"' . ( $l['here'] ? ' download="' . e( $c['slug'] ) . '.pdf"' : ' rel="noopener"' ) . ' href="' . e( $l['pdf'] ) . '" aria-label="Download ' . $t . ' as a PDF">Download' . ( $size && $l['size'] ? ' <small>' . e( $l['size'] ) . '</small>' : '' ) . '</a>' : '' );
+	return ( $l['read'] ? '<a class="btn"' . ( $l['here'] ? ' data-pdf="' . $t . '"' : ' rel="noopener"' ) . ' href="' . e( $l['read'] ) . '" aria-label="' . t( 'Read %s', $t ) . '">' . t( 'Read' ) . '</a> ' : '' )
+		. ( $l['pdf'] ? '<a class="btn btn--line"' . ( $l['here'] ? ' download="' . e( $c['slug'] ) . '.pdf"' : ' rel="noopener"' ) . ' href="' . e( $l['pdf'] ) . '" aria-label="' . t( 'Download %s as a PDF', $t ) . '">' . t( 'Download' ) . ( $size && $l['size'] ? ' <small>' . e( $l['size'] ) . '</small>' : '' ) . '</a>' : '' );
 }
 function free_books() {
 	return array_values( array_filter( books_in_order(), function ( $c ) { $l = book_links( $c ); return $l['read'] || $l['pdf']; } ) );
@@ -136,7 +136,7 @@ function fan( $list ) {
 /** "67 books to read or download free", as a link. */
 function free_line() {
 	$n = count( free_books() );
-	return $n ? '<p class="free-line"><a href="' . e( url( 'books/?access=free' ) ) . '">' . $n . ( 1 === $n ? ' book' : ' books' ) . ' to read or download free</a></p>' : '';
+	return $n ? '<p class="free-line"><a href="' . e( url( 'books/?access=free' ) ) . '">' . t( 1 === $n ? '%s book to read or download free' : '%s books to read or download free', $n ) . '</a></p>' : '';
 }
 function books_in_order() {
 	$b = items( 'book' );
@@ -159,9 +159,9 @@ function stall( $c, $i, $away = false ) {
 	<li class="stall stall--<?= $i % 4 + 1 ?><?= $m && 'image/png' !== $m['mime'] ? ' stall--photo' : '' ?>" data-cat="<?= e( f( $c, 'category' ) ) ?>"<?= $away ? ' hidden' : '' ?>>
 		<a class="stall-pic" draggable="false" href="<?= e( link_to( $c ) ) ?>" tabindex="-1" aria-hidden="true"><?= $c['image'] ? img( $c['image'], '', $i > 2 ) : '<span class="person-blank">N</span>' ?></a>
 		<div class="stall-text"><h2><a href="<?= e( link_to( $c ) ) ?>"><?= e( $c['title'] ) ?></a></h2>
-		<?php if ( ! $live ) : ?><p class="stall-price"><?= e( from_price( $c ) ) ?></p><p class="stall-none"><?= $list ? 'Out of stock at the moment.' : 'Not on sale yet.' ?></p><?php else : $first = reset( $live ); echo form_open( url( 'basket/add' ), 'stall-form' ); ?><input type="hidden" name="qty" value="1">
-			<?php if ( $one ) : ?><input type="hidden" name="offer" value="<?= (int) $first['id'] ?>"><p class="stall-one"><?= e( $first['name'] ) ?></p><?php else : ?><fieldset><legend class="vh">Size</legend><?php foreach ( $list as $o ) : ?><label><input type="radio" name="offer" value="<?= (int) $o['id'] ?>" data-price="<?= e( money( $o['price'] ) ) ?>"<?= $o['id'] === $first['id'] ? ' checked' : '' ?><?= $o['stock'] > 0 ? '' : ' disabled' ?>><span><?= e( $o['name'] ) ?><?= $o['stock'] > 0 ? '' : '<span class="vh">, sold out</span>' ?></span></label><?php endforeach; ?></fieldset><?php endif; ?>
-			<div class="stall-buy"><b class="stall-price"><?= e( $one || count( array_unique( array_column( $list, 'price' ) ) ) < 2 ? money( $first['price'] ) : from_price( $c ) ) ?></b><button class="btn">Add to basket<span class="vh">: <?= e( $c['title'] ) ?></span></button></div></form><?php endif; ?></div></li>
+		<?php if ( ! $live ) : ?><p class="stall-price"><?= e( from_price( $c ) ) ?></p><p class="stall-none"><?= $list ? t( 'Out of stock at the moment.' ) : t( 'Not on sale yet.' ) ?></p><?php else : $first = reset( $live ); echo form_open( url( 'basket/add' ), 'stall-form' ); ?><input type="hidden" name="qty" value="1">
+			<?php if ( $one ) : ?><input type="hidden" name="offer" value="<?= (int) $first['id'] ?>"><p class="stall-one"><?= e( $first['name'] ) ?></p><?php else : ?><fieldset><legend class="vh"><?= t( 'Size' ) ?></legend><?php foreach ( $list as $o ) : ?><label><input type="radio" name="offer" value="<?= (int) $o['id'] ?>" data-price="<?= e( money( $o['price'] ) ) ?>"<?= $o['id'] === $first['id'] ? ' checked' : '' ?><?= $o['stock'] > 0 ? '' : ' disabled' ?>><span><?= e( $o['name'] ) ?><?= $o['stock'] > 0 ? '' : '<span class="vh">' . t( ', sold out' ) . '</span>' ?></span></label><?php endforeach; ?></fieldset><?php endif; ?>
+			<div class="stall-buy"><b class="stall-price"><?= e( $one || count( array_unique( array_column( $list, 'price' ) ) ) < 2 ? money( $first['price'] ) : from_price( $c ) ) ?></b><button class="btn"><?= t( 'Add to basket' ) ?><span class="vh">: <?= e( $c['title'] ) ?></span></button></div></form><?php endif; ?></div></li>
 	<?php
 }
 /** The carrier bag with the last few things from the basket showing. */
@@ -174,7 +174,7 @@ function person_card( $c ) {
 	echo '<li class="person"><a href="' . e( link_to( $c ) ) . '">' . ( $c['image'] ? img( $c['image'], '', true ) : '<span class="person-blank" aria-hidden="true">' . e( mb_substr( $c['title'], 0, 1 ) ) . '</span>' ) . '<strong>' . e( $c['title'] ) . '</strong><span>' . e( f( $c, 'role' ) ) . '</span></a></li>';
 }
 function story_card( $c ) {
-	$kind = 'article' === $c['type'] ? 'Article, ' . date( 'j F Y', strtotime( $c['published'] ?: $c['created'] ) ) : implode( ', ', array_filter( array( array( 'video' => 'Film', 'audio' => 'Audio', 'article' => 'Article' )[ f( $c, 'format', 'video' ) ], f( $c, 'duration' ) ) ) );
+	$kind = 'article' === $c['type'] ? t( 'Article, %s', date( 'j F Y', strtotime( $c['published'] ?: $c['created'] ) ) ) : implode( ', ', array_filter( array( array( 'video' => t( 'Film' ), 'audio' => t( 'Audio' ), 'article' => t( 'Article' ) )[ f( $c, 'format', 'video' ) ], f( $c, 'duration' ) ) ) );
 	echo '<li class="story"><a href="' . e( link_to( $c ) ) . '">' . img( $c['image'], '', true ) . '<strong>' . e( $c['title'] ) . '</strong><span>' . e( $kind ) . '</span></a></li>';
 }
 function people_in( $group ) {
@@ -191,9 +191,9 @@ function video( $link, $title ) {
 		$src = 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1&dnt=1';
 	}
 	if ( $src ) {
-		echo '<div class="video"><a href="' . e( $link ) . '" data-embed="' . e( $src ) . '" data-title="' . e( $title ) . '"><span class="video-play">Play film</span></a></div>';
+		echo '<div class="video"><a href="' . e( $link ) . '" data-embed="' . e( $src ) . '" data-title="' . e( $title ) . '"><span class="video-play">' . t( 'Play film' ) . '</span></a></div>';
 	} elseif ( $link ) {
-		echo '<p><a class="btn" href="' . e( $link ) . '">Open the recording</a></p>';
+		echo '<p><a class="btn" href="' . e( $link ) . '">' . t( 'Open the recording' ) . '</a></p>';
 	}
 }
 function gallery( $ids ) {
@@ -209,7 +209,7 @@ function tk_line( $c ) {
 	if ( ! f( $c, 'tk_label' ) ) {
 		return '';
 	}
-	return ' Conditions of use: ' . ( f( $c, 'tk_url' ) ? '<a href="' . e( f( $c, 'tk_url' ) ) . '">' . e( f( $c, 'tk_label' ) ) . '</a>' : e( f( $c, 'tk_label' ) ) ) . '.';
+	return ' ' . t( 'Conditions of use: %s.', f( $c, 'tk_url' ) ? '<a href="' . e( f( $c, 'tk_url' ) ) . '">' . e( f( $c, 'tk_label' ) ) . '</a>' : e( f( $c, 'tk_label' ) ) );
 }
 function logos( $list ) {
 	echo '<ul class="logos">';

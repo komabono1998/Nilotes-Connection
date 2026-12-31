@@ -125,6 +125,9 @@ function field_groups() {
 				'year'      => array( 'Year', 'number' ),
 				'date_text' => array( 'Dates in words', 'text' ),
 				'venue'     => array( 'Venue', 'text' ),
+				'lat'       => array( 'Venue on the map: latitude', 'text', 'For example 0.31. In Google Maps, press and hold on the venue to see both numbers. Leave both empty to hide the map, unless the venue mentions Kampala.' ),
+				'lng'       => array( 'Venue on the map: longitude', 'text', 'For example 32.58' ),
+				'map_name'  => array( 'Name beside the pin', 'text', 'Usually the city. Leave empty to use the venue.' ),
 				'theme'     => array( 'Theme', 'textarea' ),
 				'programme' => array( 'Programme', 'rows', array( 'day' => 'Day', 'time' => 'Time', 'title' => 'Session', 'stage' => 'Stage' ) ),
 				'lineup'    => array( 'Line-up', 'rows', array( 'name' => 'Name', 'field' => 'What they do' ) ),
@@ -234,6 +237,7 @@ function settings_groups() {
 		'Shop'             => array(
 			'delivery_options' => array( 'Delivery choices', 'rows', array( 'name' => 'Name', 'price' => 'Price (UGX)', 'address' => 'Needs an address? (yes or no)' ) ),
 			'delivery' => array( 'Delivery areas and times, in words', 'textarea' ),
+			'hold_hours' => array( 'Hours to hold an unpaid mobile money order', 'number', 'Leave empty for 24. After this the order is cancelled and the items go back on sale.' ),
 			'momo_mtn' => array( 'MTN Mobile Money: number or merchant code, and the name on it', 'text', 'Lets buyers pay by phone while no payment provider is connected. Staff confirm each payment by hand.' ),
 			'momo_airtel' => array( 'Airtel Money: number or merchant code, and the name on it', 'text' ),
 		),

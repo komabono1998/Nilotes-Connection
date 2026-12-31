@@ -30,7 +30,7 @@ function photo_wall( $ids, $pick = false, $max = 0, $page = '' ) {
 	$albums = array_count_values( array_filter( array_map( function ( $m ) { return $m['album'] ?? ''; }, $list ) ) );
 	echo '<div class="pwall" data-wall>';
 	if ( $pick && count( $albums ) > 1 ) {
-		echo '<div class="pwall-pick" role="group" aria-label="Show" hidden><button type="button" data-album="" aria-pressed="true">All <small>' . count( $list ) . '</small></button>';
+		echo '<div class="pwall-pick" role="group" aria-label="' . t( 'Show' ) . '" hidden><button type="button" data-album="" aria-pressed="true">' . t( 'All' ) . ' <small>' . count( $list ) . '</small></button>';
 		foreach ( $albums as $a => $n ) {
 			echo '<button type="button" data-album="' . e( $a ) . '" aria-pressed="false">' . e( $a ) . ' <small>' . (int) $n . '</small></button>';
 		}

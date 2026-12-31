@@ -1,4 +1,4 @@
-<?php $title = 'Our Story';
+<?php $title = t( 'Our Story' );
 $values  = array_column( w( 'story.values.list' ), 'text', 'name' ); ?>
 <?php sec( 'story.opening' ); ?><?php require __DIR__ . '/_opening.php'; ?><?php sec_end(); ?>
 <?php sec( 'story.photos' ); require __DIR__ . '/_moments.php'; sec_end(); ?>

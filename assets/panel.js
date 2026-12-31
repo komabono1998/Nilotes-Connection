@@ -6,6 +6,18 @@
 	function el(t, c, x) { var n = d.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; }
 	function sign(p) { var s = d.createElementNS('http://www.w3.org/2000/svg', 'svg'), q = d.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'icon'); s.setAttribute('aria-hidden', 'true'); q.setAttribute('d', p); s.appendChild(q); return s; }
 
+	/* Buttons and small words: find one by typing any part of it */
+	$$('[data-labels]').forEach(function (box) {
+		var q = $('#lab-q'), only = $('[type=checkbox]', box), say = $('[role=status]', box), groups = $$('details.lab'); box.hidden = false;
+		var plain = function (s) { return s.toLowerCase().replace(/[’']/g, "'"); };
+		function look() {
+			var v = plain(q.value.trim()), n = 0, on = v || only.checked;
+			groups.forEach(function (g) { var some = 0; $$('.lab-row', g).forEach(function (r) { var i = $('input', r), ok = (!v || plain(r.textContent + ' ' + i.value).indexOf(v) > -1) && (!only.checked || i.value.trim()); r.hidden = !ok; if (ok) some++; }); g.hidden = !some; g.open = !!on && some > 0; n += some; });
+			say.textContent = on ? (n ? n + (n === 1 ? ' match' : ' matches') : 'Nothing found. It may be part of a page: look under Pages, or in Settings.') : '';
+		}
+		q.addEventListener('input', look); only.addEventListener('change', look);
+		function jump() { var g = location.hash && d.getElementById(location.hash.slice(1)); if (g && g.matches('details.lab')) { g.open = true; g.scrollIntoView(); } } jump(); addEventListener('hashchange', jump);
+	});
 	/* Side menu: choosing an area shows its screens beside the rail, without leaving the page. Choosing it again opens its overview */
 	(function () {
 		var side = $('#side'); if (!side) return;

@@ -17,7 +17,7 @@ function send_mail( $to, $subject, $html, $images = array(), $reply = '' ) {
 	foreach ( $images as $cid => $png ) {
 		$msg .= "--$b\r\nContent-Type: image/png; name=\"$cid.png\"\r\nContent-Transfer-Encoding: base64\r\nContent-ID: <$cid>\r\nContent-Disposition: inline; filename=\"$cid.png\"\r\n\r\n" . chunk_split( base64_encode( $png ) );
 	}
-	$ok = @mail( $to, '=?UTF-8?B?' . base64_encode( $subject ) . '?=', $msg . "--$b--", "From: Nilotes Connection <$from>\r\n" . ( filter_var( $reply, FILTER_VALIDATE_EMAIL ) ? "Reply-To: $reply\r\n" : '' ) . "MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary=\"$b\"" );
+	$ok = @mail( $to, '=?UTF-8?B?' . base64_encode( $subject ) . '?=', $msg . "--$b--", "From: =?UTF-8?B?" . base64_encode( site_name() ) . "?= <$from>\r\n" . ( filter_var( $reply, FILTER_VALIDATE_EMAIL ) ? "Reply-To: $reply\r\n" : '' ) . "MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary=\"$b\"" );
 	if ( $ok ) {
 		update( 'outbox', array( 'sent' => 1 ), $id );
 	}
@@ -26,7 +26,7 @@ function send_mail( $to, $subject, $html, $images = array(), $reply = '' ) {
 function mail_order( $id ) {
 	$o       = order( $id );
 	$tickets = rows( "SELECT * FROM tickets WHERE order_id=? AND status<>'void'", array( $id ) );
-	$html    = '<p>Hello ' . e( $o['name'] ) . ',</p><p>' . ( $tickets ? we( 'words.mail.booked' ) : we( 'words.mail.order' ) ) . '</p>';
+	$html    = '<p>' . t( 'Hello %s,', e( $o['name'] ) ) . '</p><p>' . ( $tickets ? we( 'words.mail.booked' ) : we( 'words.mail.order' ) ) . '</p>';
 	$png     = array();
 	foreach ( $tickets as $i => $t ) {
 		$c                = item( $t['event_id'] );
@@ -37,6 +37,6 @@ function mail_order( $id ) {
 	foreach ( order_items( $id ) as $i ) {
 		$html .= '<li>' . e( $i['qty'] . ' × ' . $i['name'] ) . '</li>';
 	}
-	$html .= '</ul><p>Total: ' . e( money( $o['total'] ) ) . ( $o['delivery'] ? '<br>Delivery: ' . e( $o['delivery'] ) : '' ) . '</p><p><a href="' . e( full_url( 'order/' . $o['token'] . '/' ) ) . '" style="color:#B04E08">Open your order online</a></p>';
-	send_mail( $o['email'], $tickets ? 'Your tickets: ' . item( $tickets[0]['event_id'] )['title'] : 'Your order from Nilotes Connection', $html, $png );
+	$html .= '</ul><p>' . t( 'Total: %s', e( money( $o['total'] ) ) ) . ( $o['delivery'] ? '<br>' . t( 'Delivery: %s', e( $o['delivery'] ) ) : '' ) . '</p><p><a href="' . e( full_url( 'order/' . $o['token'] . '/' ) ) . '" style="color:#B04E08">' . t( 'Open your order online' ) . '</a></p>';
+	send_mail( $o['email'], $tickets ? t( 'Your tickets: %s', item( $tickets[0]['event_id'] )['title'] ) : t( 'Your order from %s', site_name() ), $html, $png );
 }
