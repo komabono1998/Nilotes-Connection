@@ -1,7 +1,7 @@
 <?php
 /** Content that arrives with a new version of the code. Each step runs once, adds only what is missing, and never writes over the team's own words. */
 function run_updates() {
-	$steps = array( 1 => 'add_communities', 2 => 'add_social_links' );
+	$steps = array( 1 => 'add_communities', 2 => 'add_social_links', 3 => 'add_photographs' );
 	if ( (int) setting( 'content_version', 0 ) >= count( $steps ) || ! val( 'SELECT GET_LOCK(?, 5)', array( 'nilotes_updates' ) ) ) {
 		return;
 	}
@@ -22,6 +22,87 @@ function run_updates() {
 		error_log( 'Content update: ' . $x->getMessage() );
 	}
 	val( 'SELECT RELEASE_LOCK(?)', array( 'nilotes_updates' ) );
+}
+/** Thirteen more photographs of the 2026 edition: into the photo library and the gallery, then around the site. A place is filled only if it is empty or still holds the picture that came with the site. */
+function add_photographs() {
+	$ed = row( "SELECT id, image, data FROM content WHERE type='edition' AND slug='2026'" );
+	if ( ! $ed ) {
+		return;
+	}
+	albums_ready();
+	$list = array(
+		'dancers'  => array( 'dancers-feathers-lights', 'Dance', 2000, 1333, 'Dancers in feathers, beads and pleated skirts step together under strings of lights.' ),
+		'whistle'  => array( 'dancer-whistle-beret', 'Dance', 2000, 1333, 'A dancer in a black beret blows a whistle as the line moves past him.' ),
+		'stick'    => array( 'dancers-stick-whistle', 'Dance', 2000, 1333, 'A dancer in orange sunglasses and a feathered beret leads with a whistle and a long stick.' ),
+		'laughing' => array( 'friends-laughing-wall', 'Friends', 2000, 1333, 'Two friends in white dresses and beaded headbands laugh in front of the Nilotes Connection wall.' ),
+		'close'    => array( 'friends-laughing-close', 'Friends', 1400, 2099, 'Two friends in beaded headbands lean together and laugh.' ),
+		'leaning'  => array( 'friends-beaded-headbands', 'Friends', 2000, 1334, 'A woman in a beaded headband and red bead collar smiles with an arm around her friend.' ),
+		'books'    => array( 'two-guests-books-wall', 'Friends', 2000, 1333, 'A woman in a red bead collar smiles at a friend who is holding books.' ),
+		'cowrie'   => array( 'portrait-cowrie-earrings', 'Style', 1400, 2100, 'A guest with cowrie shell earrings and a black and white print robe smiles for the camera.' ),
+		'orange'   => array( 'guest-orange-print', 'Style', 1400, 2100, 'A guest in a bright orange print takes a phone call in the sun.' ),
+		'prints'   => array( 'two-guests-bold-prints', 'Style', 1400, 1867, 'Two guests arrive, one in a black and white print dress, one in a green and gold layered skirt.' ),
+		'bar'      => array( 'at-the-bar', 'Food and drink', 2000, 1333, 'A barman hands drinks to two guests across a red counter.' ),
+		'pour'     => array( 'drink-being-poured', 'Food and drink', 1400, 2100, 'A drink is poured into a smoking red cup.' ),
+		'cup'      => array( 'smoking-drink', 'Food and drink', 1400, 2100, 'Mist rises from a drink in a red cup.' ),
+	);
+	$new = array();
+	foreach ( $list as $k => $m ) {
+		foreach ( array( '', '-800' ) as $size ) {
+			$file = "edition-2026-{$m[0]}$size.jpg";
+			if ( ! copy( ROOT . '/assets/photos/' . $file, ROOT . '/uploads/' . $file ) ) {
+				throw new RuntimeException( 'Could not copy ' . $file );
+			}
+			@chmod( ROOT . '/uploads/' . $file, 0644 );
+		}
+		$new[ $k ] = (int) insert( 'media', array( 'file' => "edition-2026-{$m[0]}.jpg", 'title' => 'Edition 2026: ' . rtrim( $m[4], '.' ), 'alt' => $m[4], 'caption' => '', 'mime' => 'image/jpeg', 'width' => $m[2], 'height' => $m[3], 'small' => "edition-2026-{$m[0]}-800.jpg", 'private' => 0, 'author' => 0, 'created' => now(), 'album' => $m[1] ) );
+	}
+	// The gallery: new ones among the earlier ones, so that every screenful has some.
+	$d   = (array) json_decode( (string) $ed['data'], true );
+	$old = array_values( array_map( 'intval', (array) ( $d['gallery'] ?? array() ) ) );
+	$mix = array( $new['dancers'], $new['laughing'], 0, $new['cowrie'], $new['whistle'], 0, 0, $new['leaning'], 0, 0, $new['orange'], 0, 0, $new['bar'], 0, 0, $new['close'], 0, 0, 0, $new['stick'], 0, 0, 0, $new['prints'], 0, 0, 0, $new['cup'], 0, 0, 0, $new['books'], 0, 0, 0, $new['pour'] );
+	$all = array();
+	foreach ( $mix as $id ) {
+		$id = $id ? $id : array_shift( $old );
+		if ( $id ) {
+			$all[] = $id;
+		}
+	}
+	$d['gallery'] = array_merge( $all, $old );
+	update( 'content', array( 'data' => json_encode( $d, JSON_UNESCAPED_UNICODE ) ), $ed['id'] );
+	// Pictures that came with the site, by the end of their file name.
+	$ours = function ( $id, $n ) {
+		$m = media( $id );
+		return ! $id || ( $m && $n && "2026-12-edition-2026-$n.jpg" === $m['file'] );
+	};
+	foreach ( array( array( '2026', '20', 'whistle' ), array( 'rooted-2027', '05', 'dancers' ) ) as $x ) {
+		foreach ( rows( "SELECT id, image FROM content WHERE type IN ('edition','event') AND slug=?", array( $x[0] ) ) as $c ) {
+			if ( $ours( (int) $c['image'], $x[1] ) ) {
+				update( 'content', array( 'image' => $new[ $x[2] ] ), $c['id'] );
+			}
+		}
+	}
+	$site = (array) setting( 'site', array() );
+	$was  = $site;
+	foreach ( array(
+		'events.head.photo'   => array( '04', 'laughing' ),
+		'shop.head.photo'     => array( '23', 'cowrie' ),
+		'articles.head.photo' => array( '42', 'prints' ),
+		'books.head.photo'    => array( '', 'books' ),
+		'home.who.photo'      => array( '40', 'whistle' ),
+		'home.who.photo2'     => array( '', 'laughing' ),
+		'story.photos.p1'     => array( '32', 'dancers' ),
+		'story.photos.p4'     => array( '', 'leaning' ),
+		'story.photos.p5'     => array( '', 'orange' ),
+	) as $k => $x ) {
+		if ( $ours( (int) ( $site[ $k ] ?? 0 ), $x[0] ) ) {
+			$site[ $k ] = $new[ $x[1] ];
+		}
+	}
+	// The one that gave way in the sun stays in the turn.
+	if ( empty( $site['home.who.photo4'] ) && ! empty( $was['home.who.photo'] ) && $was['home.who.photo'] !== $site['home.who.photo'] ) {
+		$site['home.who.photo4'] = $was['home.who.photo'];
+	}
+	save_setting( 'site', $site );
 }
 /** The organisation's own accounts, for any box under Settings that is still empty. */
 function add_social_links() {
