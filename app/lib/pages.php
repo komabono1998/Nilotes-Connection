@@ -240,7 +240,7 @@ function site_pages() {
 			) ),
 			'news'  => array( 'Newsletter band', array( 'title' => array( 'Heading', 'line', 'Stay connected' ), 'text' => array( 'Text', 'para', 'Get new stories, books and event dates by email.' ), 'label' => array( 'Words over the box', 'line', 'Email address' ), 'b' => array( 'Button', 'line', 'Join us' ) ), 'more' => array(), 'leads' => 1 ),
 			'foot'  => array( 'Footer', array(
-				'line' => array( 'Line under the logo', 'para', 'Our heritage is our foundation. Our stories are our inheritance. Our future is ours to create.' ),
+				'line' => array( 'Footer sentences', 'para', 'Our heritage is our foundation. Our stories are our inheritance. Our future is ours to create.', 'Write three sentences and each one leads a column. With any other number, they sit together beside the logo.' ),
 				't1'   => array( 'First column heading', 'line', 'Institution' ),
 				'l1'   => array( 'First column', 'list', $rows( array( 'label', 'to' ), array( array( 'Our Story', 'our-story/' ), array( 'The eight pillars', 'our-story/#pillars' ), array( 'Partners', 'partners/' ), array( 'Contact us', 'partners/#partner' ) ) ), '', 'cols' => array( 'label' => 'Words', 'to' => array( 'Opens', 'to' ) ), 'one' => 'link' ),
 				't2'   => array( 'Second column heading', 'line', 'Explore' ),
