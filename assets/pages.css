@@ -223,7 +223,7 @@ p:empty,small:empty{display:none}
 
 /* ---- Phones: room for thumbs, less scrolling, words large enough to read ---- */
 @media(max-width:899px){
-.foot-main{gap:32px 24px}.foot-main li a{display:flex;align-items:center;min-height:44px;padding:4px 0}.foot-legal a{display:inline-block;padding:10px 0}.foot-soc a{display:inline-block;padding:10px 0}
+.foot-main{gap:32px 24px}.foot-main li a{display:flex;align-items:center;min-height:44px;padding:4px 0}.foot-soc a{display:inline-block;padding:10px 0}
 .head .crumb a{padding:10px 0}.head .crumb{margin-bottom:14px}.tally-open ul{gap:2px 20px}.tally-open li>*{display:inline-block;padding:10px 0;min-width:34px}
 .map-point text{font-size:10.5px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.map-point .map-tag{display:none}.map-point:is(:hover,:focus-visible,.is-on,.is-current) text{fill:var(--terracotta)}.map-country{font-size:8px}
 .comm .map-point text{font-size:8px;stroke-width:2.4px}.comm .map-country{font-size:6px}
@@ -244,5 +244,16 @@ p:empty,small:empty{display:none}
 .lib-do{display:grid;gap:8px}.lib-do .btn{width:100%;text-align:center;min-height:44px;display:grid;place-items:center}
 .buy .btn,.talk-send .btn{width:100%}
 }
-.foot-legal{padding-bottom:12px}.foot .foot-credit{max-width:1360px;margin:0 auto;padding-block:0 28px;font-size:.93rem;line-height:1.5;color:var(--sand)}.foot-credit a{display:inline-block;padding:10px 0;font-weight:600;white-space:nowrap}.foot-credit span{margin:0 6px}
-@media(max-width:559px){.foot-credit span{display:none}.foot-credit a{display:block;width:max-content}}
+.foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 48px;padding-block:28px 34px;position:relative;color:var(--sand);font-size:.93rem;line-height:1.5}.foot-end:before{content:"";position:absolute;top:0;left:var(--gut);right:var(--gut);height:1px;background:rgba(255,255,255,.18)}.foot-end p{margin:0}
+.foot-copy{color:#fff;font-weight:600;font-size:1rem}.foot-own ul{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.foot-own a{display:inline-block;padding:6px 0}
+.foot-by{display:flex;align-items:center;gap:24px}.foot-by strong{display:block;color:#fff;font-weight:700;font-size:1rem}.foot-by a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1.5px solid var(--orange);color:#fff!important;font-weight:600;white-space:nowrap;text-decoration:none!important;transition:background .2s,color .2s}.foot-by a:hover{background:var(--orange);color:var(--night)!important}.foot-by svg{width:20px;height:20px;flex:none;color:var(--orange)}.foot-by a:hover svg{color:inherit}
+@media(max-width:899px){.foot-end{display:block}.foot-own a{padding:11px 0}.foot-by{justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}}
+/* Many communities: names wait their turn on the maps, the list below the homepage map takes several lines, and the tree's names lean */
+.map-point .map-tag{display:none}.map .map-point text{paint-order:stroke;stroke:#F9F3EA;stroke-width:2.4px;stroke-linejoin:round;font-size:8.6px;font-weight:700}.comm .map .map-point text{font-size:7.6px;stroke-width:2px}.map .map-point:is(:hover,:focus-visible,.is-on,.is-current) text{fill:var(--terracotta)}.map-point.is-quiet text{opacity:0;transition:opacity .15s}.map-point.is-quiet:is(:hover,:focus-visible,.is-on) text{opacity:1}.map-point.is-other.is-quiet:is(:hover,:focus-visible){opacity:1}.map-point.is-quiet circle{r:2px}
+.trek-pin.is-mute b{opacity:0;pointer-events:none}.trek-pin.is-mute i{width:11px;height:11px;left:-5.5px;top:-5.5px}.trek-pin:is(:hover,.is-near){z-index:3}.trek-pin.is-mute:is(:hover,.is-near):not(.is-on) b{opacity:1;background:var(--ivory);color:var(--terracotta);text-shadow:none;left:12px;height:30px;line-height:30px;top:-15px;padding:0 10px}.trek-pin.is-mute.is-left:is(:hover,.is-near):not(.is-on) b{left:auto;right:12px}
+.trek-index ul{gap:0 20px}.trek-index button{font-size:1.08rem}
+@media(min-width:1000px){.js .trek{height:clamp(780px,calc(100vh - 40px),1080px)}.js .trek-map{bottom:var(--index,196px)}.js .trek-index{height:var(--index,196px);display:grid;grid-template-columns:3fr 2.5fr 1.8fr 1.7fr auto;gap:0 clamp(20px,2.4vw,40px);align-items:start;align-content:center;padding-block:14px}.trek-index ul{flex-wrap:wrap;gap:0 clamp(12px,1.2vw,18px)}.trek-index button{font-size:1rem;padding:8px 0 4px;border-bottom-width:3px}.trek-index h3{font-size:.88rem;white-space:nowrap}}
+.tree-view--lean .leaf text{text-anchor:start}.tree-view--lean .leaf-lang{font-size:19px}.tree-view--lean .leaf-who{font-size:16px;letter-spacing:0}.tree-view--lean .tree{min-width:1320px}
+.tree-near{margin-top:34px;border-top:1px solid rgba(255,255,255,.2);padding-top:24px}.tree-near h3{font-size:1.1rem;margin:0 0 6px;color:var(--orange)}.tree-near ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 34px}.tree-near a{display:inline-block;padding:11px 0;color:#fff;font-weight:800;font-size:1.15rem}.tree-near span{color:var(--sand)}
+@media(max-width:699px){.map .map-point text{font-size:10.5px;stroke-width:3px}.comm .map .map-point text{font-size:8px}}
+@media(min-width:1000px) and (max-width:1240px){.js .trek{--index:250px}.trek-index h3{white-space:normal}}

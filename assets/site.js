@@ -115,8 +115,17 @@
 			var ox = cam.fx - cam.x * cam.s, oy = cam.fy - cam.y * cam.s, s = cam.s;
 			img.style.transform = 'translate(' + (ox - 120 * s).toFixed(2) + 'px,' + (oy + 380 * s).toFixed(2) + 'px) scale(' + (s * 640 / 2240).toFixed(5) + ')';
 			g.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ') scale(' + s.toFixed(4) + ')');
-			pins.forEach(function (p) { var at = 'translate(' + (ox + p.x * s).toFixed(1) + 'px,' + (oy + p.y * s).toFixed(1) + 'px)'; p.el.style.transform = at; if (p.id === now) sun.style.transform = at; hide(p.el, ox + p.x * s - (p.left ? p.w : 12)); });
+			pins.forEach(function (p) { var at = 'translate(' + (ox + p.x * s).toFixed(1) + 'px,' + (oy + p.y * s).toFixed(1) + 'px)'; p.el.style.transform = at; if (p.id === now) sun.style.transform = at; hide(p.el, ox + p.x * s - (p.left && !p.el.classList.contains('is-mute') ? p.w : 12)); });
 			lands.forEach(function (l) { var x = ox + l.dataset.x * s; l.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (oy + l.dataset.y * s).toFixed(1) + 'px) translate(-50%,-50%)'; hide(l, x - 60); });
+		}
+		/* Homelands that sit close together: a name shows only where there is room, the chosen one first */
+		function tidy() {
+			var ox = cam.fx - cam.x * cam.s, oy = cam.fy - cam.y * cam.s, took = pins.map(function (p) { var x = ox + p.x * cam.s, y = oy + p.y * cam.s; var r = p.id === now ? (big ? 46 : 34) : 8; return { p: p, a: x - r, b: x + r, c: y - r, d: y + r }; });
+			pins.forEach(function (p) {
+				var x = ox + p.x * cam.s, y = oy + p.y * cam.s, ok = false;
+				[p.first, !p.first].forEach(function (left) { if (ok) return; var r = { p: p, a: left ? x - p.w : x + 8, b: left ? x - 8 : x + p.w, c: y - 10, d: y + 10 }; if (r.b > W - 4 || r.a < edge || took.some(function (o) { return o.p !== p && r.a < o.b && r.b > o.a && r.c < o.d && r.d > o.c; })) return; ok = true; p.left = left; took.push(r); });
+				if (!ok) p.left = p.first; p.el.classList.toggle('is-left', p.left); p.el.classList.toggle('is-mute', !ok);
+			});
 		}
 		/* A place that has slid behind the words is put away */
 		function hide(el, x) { el.classList.toggle('is-under', x < edge); }
@@ -124,10 +133,10 @@
 			var k = Math.min(1, (t - t0) / to.ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; raf = 0;
 			['x', 'y', 'fx', 'fy'].forEach(function (n) { cam[n] = from[n] + (to[n] - from[n]) * e; });
 			/* On a long journey the camera lifts, then comes down again */
-			cam.s = from.s * Math.pow(to.s / from.s, e) * (1 - to.lift * Math.sin(Math.PI * e)); draw(); if (k < 1) raf = requestAnimationFrame(fly);
+			cam.s = from.s * Math.pow(to.s / from.s, e) * (1 - to.lift * Math.sin(Math.PI * e)); if (k >= 1) tidy(); draw(); if (k < 1) raf = requestAnimationFrame(fly);
 		}
 		function travel(jump) {
-			var c = aim(now); cancelAnimationFrame(raf); raf = 0; if (jump || calm || !cam) { cam = c; draw(); return; }
+			var c = aim(now); cancelAnimationFrame(raf); raf = 0; if (jump || calm || !cam) { cam = c; tidy(); draw(); return; }
 			from = { x: cam.x, y: cam.y, s: cam.s, fx: cam.fx, fy: cam.fy }; to = c; var far = Math.hypot(c.x - from.x, c.y - from.y);
 			to.lift = Math.min(.3, far / 500) * (Math.abs(to.s / from.s - 1) < .3 ? 1 : 0); to.ms = 750 + Math.min(700, far * 5); t0 = performance.now(); raf = requestAnimationFrame(fly);
 		}
@@ -137,7 +146,7 @@
 			sun.classList.remove('is-on'); if (pin(id)) { void sun.getBoundingClientRect(); sun.classList.add('is-on'); } travel();
 			if (!big && id) view.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
 		}
-		function size() { var r = view.getBoundingClientRect(); W = r.width; H = r.height; big = wide.matches; edge = big ? copy.getBoundingClientRect().right - r.left + 16 : -1e4; pins.forEach(function (p) { p.left = p.el.classList.contains('is-left'); p.w = $('b', p.el).offsetWidth; }); travel(true); }
+		function size() { var r = view.getBoundingClientRect(); W = r.width; H = r.height; big = wide.matches; edge = big ? copy.getBoundingClientRect().right - r.left + 16 : -1e4; pins.forEach(function (p) { if (p.first === undefined) p.first = p.el.classList.contains('is-left'); p.left = p.first; p.w = $('b', p.el).offsetWidth; }); travel(true); }
 		keys.forEach(function (k) {
 			k.addEventListener('click', function () { choose(k.dataset.go === now ? '' : k.dataset.go); });
 			['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(function (n) { k.addEventListener(n, function () { var p = pin(k.dataset.go); if (p) p.el.classList.toggle('is-near', n === 'pointerenter' || n === 'focus'); }); });
@@ -147,7 +156,7 @@
 		/* With a mouse the map can also be pushed around by hand */
 		view.addEventListener('pointerdown', function (e) { drag = null; if (e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); cancelAnimationFrame(raf); drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, down: true }; });
 		window.addEventListener('pointermove', function (e) { if (!drag || !drag.down) return; if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return; drag.moved = true; view.classList.add('is-held'); cam.x = drag.cx - (e.clientX - drag.x) / cam.s; cam.y = drag.cy - (e.clientY - drag.y) / cam.s; if (big) cam.x = Math.max(60, cam.x); hold(cam); draw(); });
-		window.addEventListener('pointerup', function () { if (drag) { drag.down = false; view.classList.remove('is-held'); } });
+		window.addEventListener('pointerup', function () { if (drag) { if (drag.down && drag.moved) { tidy(); draw(); } drag.down = false; view.classList.remove('is-held'); } });
 		size(); if ('ResizeObserver' in window) new ResizeObserver(function () { var r = view.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) size(); }).observe(view); else window.addEventListener('resize', size);
 	});
 

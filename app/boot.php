@@ -18,6 +18,7 @@ require __DIR__ . '/lib/helpers.php';
 require __DIR__ . '/lib/labels.php';
 require __DIR__ . '/lib/fields.php';
 require __DIR__ . '/lib/content.php';
+require __DIR__ . '/lib/updates.php';
 require __DIR__ . '/lib/pages.php';
 require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/shop.php';

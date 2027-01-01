@@ -25,28 +25,51 @@ function map( $o = array() ) {
 		return $from > $v[0] && $to < $v[0] + $v[2] && $y > $v[1] + 14 && $y < $v[1] + $v[3] - 14;
 	};
 	if ( $o['countries'] ) {
-		foreach ( array( 'Sudan' => array( 13.2, 30 ), 'South Sudan' => array( 6.6, 28.2 ), 'Ethiopia' => array( 8.6, 38.3 ), 'Uganda' => array( .75, 31.35 ), 'Kenya' => array( .6, 38 ), 'Tanzania' => array( -5.4, 33.6 ) ) as $n => $p ) {
+		foreach ( array( 'Sudan' => array( 13.2, 30 ), 'South Sudan' => array( 6.6, 28.2 ), 'Ethiopia' => array( 8.6, 38.3 ), 'Uganda' => array( .75, 31.35 ), 'Kenya' => array( .6, 38 ), 'Tanzania' => array( -5.4, 33.6 ), 'DR Congo' => array( 1.3, 28.6 ) ) as $n => $p ) {
 			list( $x, $y ) = xy( $p[0], $p[1] );
 			if ( $fits( $x - 20, $x + 20, $y ) ) {
 				echo '<text class="map-country" x="' . $x . '" y="' . $y . '">' . e( t( $n ) ) . '</text>';
 			}
 		}
 	}
+	$pts = array();
 	foreach ( $o['points'] ? items( 'community' ) : array() as $c ) {
-		$lat = f( $c, 'lat' );
-		$lng = f( $c, 'lng' );
-		if ( ! is_numeric( $lat ) || ! is_numeric( $lng ) ) {
-			continue;
+		if ( is_numeric( f( $c, 'lat' ) ) && is_numeric( f( $c, 'lng' ) ) ) {
+			$pts[] = array( $c, xy( (float) f( $c, 'lat' ), (float) f( $c, 'lng' ) ) );
 		}
-		list( $x, $y ) = xy( (float) $lat, (float) $lng );
-		$left = 'left' === f( $c, 'label_side' );
-		$tw   = round( 4.2 * mb_strlen( $c['title'] ) + 9, 1 );
-		$w    = 14 + 7 * mb_strlen( $c['title'] );
-		if ( $o['current'] && ! $fits( $left ? $x - 5 * mb_strlen( $c['title'] ) - 6 : $x - 3, $left ? $x + 3 : $x + 5 * mb_strlen( $c['title'] ) + 6, $y ) ) {
-			continue;
+	}
+	usort( $pts, function ( $a, $b ) use ( $o ) {
+		return ( $b[0]['id'] === $o['current'] ) - ( $a[0]['id'] === $o['current'] );
+	} );
+	// Each name takes the first free side of its point. Where homelands are close together, a name waits until its point is chosen.
+	$bare  = ! empty( $o['bare'] );
+	$per   = $bare ? 7 : ( $o['current'] ? 4.7 : 6 );
+	$taken = array_map( function ( $p ) {
+		return array( $p[1][0] - 3, $p[1][1] - 3, $p[1][0] + 3, $p[1][1] + 3 );
+	}, $pts );
+	foreach ( $pts as $n => $p ) {
+		list( $c, list( $x, $y ) ) = $p;
+		$long  = $per * mb_strlen( $c['title'] );
+		$left  = 'left' === f( $c, 'label_side' );
+		$quiet = true;
+		foreach ( array( $left, ! $left ) as $side ) {
+			$from = $side ? $x - 6 - $long : $x + 6;
+			$box  = array( $from, $y - 5, $from + $long, $y + 5 );
+			$hit  = $o['current'] && ! $fits( min( $from, $x - 3 ), max( $from + $long, $x + 3 ), $y );
+			foreach ( $taken as $m => $b ) {
+				$hit = $hit || ( $m !== $n && $box[0] < $b[2] && $box[2] > $b[0] && $box[1] < $b[3] && $box[3] > $b[1] );
+			}
+			if ( ! $hit ) {
+				$left    = $side;
+				$quiet   = false;
+				$taken[] = $box;
+				break;
+			}
 		}
-		$cls  = $o['current'] ? ( $o['current'] === $c['id'] ? ' is-current' : ' is-other' ) : '';
-		echo '<a class="map-point' . e( $cls ) . '" href="' . e( link_to( $c ) ) . '" data-id="' . (int) $c['id'] . '"><rect x="' . ( $left ? $x - $w : $x - 7 ) . '" y="' . ( $y - 8 ) . '" width="' . ( $w + 7 ) . '" height="16" fill="transparent"/><rect class="map-tag" rx="3" x="' . ( $left ? $x - 5 - $tw : $x + 5 ) . '" y="' . ( $y - 6.5 ) . '" width="' . $tw . '" height="13"/><circle cx="' . $x . '" cy="' . $y . '" r="2.4"/><text x="' . ( ! empty( $o['bare'] ) ? ( $left ? $x - 7.5 : $x + 7.5 ) : ( $left ? $x - 5 - $tw / 2 : $x + 5 + $tw / 2 ) ) . '" y="' . ( $y + ( empty( $o['bare'] ) ? 2.7 : 4.4 ) ) . '" text-anchor="' . ( empty( $o['bare'] ) ? 'middle' : ( $left ? 'end' : 'start' ) ) . '">' . e( $c['title'] ) . '</text></a>';
+		$tw  = round( 4.2 * mb_strlen( $c['title'] ) + 9, 1 );
+		$w   = $quiet ? 7 : 14 + 7 * mb_strlen( $c['title'] );
+		$cls = ( $o['current'] ? ( $o['current'] === $c['id'] ? ' is-current' : ' is-other' ) : '' ) . ( $quiet && $o['current'] !== $c['id'] ? ' is-quiet' : '' );
+		echo '<a class="map-point' . e( $cls ) . '" href="' . e( link_to( $c ) ) . '" data-id="' . (int) $c['id'] . '"><rect x="' . ( $left ? $x - $w : $x - 7 ) . '" y="' . ( $y - ( $quiet ? 5 : 8 ) ) . '" width="' . ( $w + 7 ) . '" height="' . ( $quiet ? 10 : 16 ) . '" fill="transparent"/><rect class="map-tag" rx="3" x="' . ( $left ? $x - 5 - $tw : $x + 5 ) . '" y="' . ( $y - 6.5 ) . '" width="' . $tw . '" height="13"/><circle cx="' . $x . '" cy="' . $y . '" r="2.4"/><text x="' . ( $left ? $x - ( $bare ? 7.5 : 6 ) : $x + ( $bare ? 7.5 : 6 ) ) . '" y="' . ( $y + ( $bare ? 4.4 : ( $o['current'] ? 2.7 : 3.6 ) ) ) . '" text-anchor="' . ( $left ? 'end' : 'start' ) . '">' . e( $c['title'] ) . '</text></a>';
 	}
 	echo empty( $o['bare'] ) ? '</svg>' : '';
 }

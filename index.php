@@ -17,6 +17,7 @@ set_exception_handler( function ( $x ) {
 	exit( '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nilotes Connection</title><body style="font:18px/1.6 sans-serif;max-width:32em;margin:12vh auto;padding:0 24px;background:#fff;color:#24130C"><h1>The website is resting</h1><p>' . ( $db && is_local() ? 'The database is not answering. Start MySQL in the XAMPP Control Panel, then reload this page.' : 'Something went wrong on our side. Please try again in a few minutes.' ) . '</p>' );
 } );
 
+run_updates();
 start_session();
 $parts = explode( '/', path() );
 $a     = $parts[0];

@@ -1,5 +1,5 @@
 <?php $ed = current_edition(); $film = setting( 'hero_video' ); $image = (int) setting( 'hero_image', 0 ); $desc = w( 'home.hero.lead' ); $com = items( 'community' ); $prods = items( 'production' ); $on = events();
-$countries = array(); $by = array( 'Western' => array(), 'Eastern' => array(), 'Southern' => array() ); foreach ( $com as $c ) { $countries += array_flip( (array) f( $c, 'countries', array() ) ); $by[ f( $c, 'branch', 'Western' ) ][] = $c; }
+$countries = array(); $by = by_branch( $com ); foreach ( $com as $c ) { $countries += array_flip( (array) f( $c, 'countries', array() ) ); }
 $cities = $kinds = array(); foreach ( $on as $c ) { if ( f( $c, 'city' ) ) { $cities[ f( $c, 'city' ) ] = f( $c, 'city' ); } $kinds[ f( $c, 'kind', t( 'Event' ) ) ] = f( $c, 'kind', t( 'Event' ) ); } ?>
 <?php $por = (int) setting( 'hero_portrait', 0 ); $soc = array_filter( array( 'YouTube' => setting( 'youtube' ), 'Instagram' => setting( 'instagram' ), 'Facebook' => setting( 'facebook' ), 'TikTok' => setting( 'tiktok' ), 'X' => setting( 'x' ) ) ); $next = $on[0] ?? null; ?>
 <?php sec( 'home.hero' ); ?><section class="hero<?= $film || $image ? ' hero--film' : '' ?>">

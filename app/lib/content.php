@@ -34,6 +34,19 @@ function items( $type ) {
 	}
 	return $seen[ $type ];
 }
+/** "Western Nilotic", "Central Sudanic", or nothing while a community's branch is not confirmed. */
+function branch_name( $b ) {
+	return in_array( $b, array( 'Western', 'Eastern', 'Southern' ), true ) ? t( '%s Nilotic', t( $b ) ) : ( $b ? t( $b ) : '' );
+}
+/** Communities by language branch, in a fixed order. The last group holds those whose branch is not confirmed. */
+function by_branch( $list ) {
+	$by = array( 'Western' => array(), 'Eastern' => array(), 'Southern' => array(), 'Central Sudanic' => array(), '' => array() );
+	foreach ( $list as $c ) {
+		$b          = (string) f( $c, 'branch' );
+		$by[ isset( $by[ $b ] ) ? $b : '' ][] = $c;
+	}
+	return array_filter( $by );
+}
 function related( $type, $key, $id ) {
 	return array_values( array_filter( items( $type ), function ( $c ) use ( $key, $id ) {
 		return in_array( (int) $id, array_map( 'intval', (array) f( $c, $key, array() ) ), true );

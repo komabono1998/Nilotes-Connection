@@ -122,7 +122,7 @@ function site_pages() {
 			'directory' => array( 'Map and directory', array( 'none' => array( 'When a search finds nothing', 'para', 'No community here matches that yet. Clear the search, or [write to us](/partners/) to help add one.' ) ), 'keep' => 1, 'more' => array( 'community' ) ),
 			'languages' => array( 'Language branches', array(
 				'title' => array( 'Heading', 'line', 'About the language branches' ),
-				'text'  => array( 'Text', 'long', "Linguists group Nilotic languages as Western, Eastern and Southern. Acholi, Lango, Dinka, Nuer and Dholuo are Western; Bari, Teso-Turkana and Maa are Eastern; Nandi, Pakot and Datoga are Southern.\n\nThese labels describe languages. They do not rank people or set limits on identity.\n\nEach point marks one place within a homeland. It is not a boundary." ),
+				'text'  => array( 'Text', 'long', "Linguists group Nilotic languages as Western, Eastern and Southern. Acholi, Lango, Dinka, Nuer and Dholuo are Western; Bari, Teso-Turkana and Maa are Eastern; Nandi, Pakot and Datoga are Southern. Some communities here, such as the Lugbara and the Madi, speak Central Sudanic languages, from a neighbouring family.\n\nThese labels describe languages. They do not rank people or set limits on identity.\n\nEach point marks one place within a homeland. It is not a boundary." ),
 			) ),
 			'faces'     => array( 'Featured people and creative directory', array( 'f_title' => array( 'Heading over featured people', 'line', 'People to know' ), 'c_title' => array( 'Heading over the creative directory', 'line', 'Creative directory' ) ), 'more' => array( 'person' ), 'note' => 'Appears once someone is added under People as “Featured person” or “Creative directory”.' ),
 		) ),
@@ -248,7 +248,8 @@ function site_pages() {
 				't3'   => array( 'Third column heading', 'line', 'Take part' ),
 				'l3'   => array( 'Third column', 'list', $rows( array( 'label', 'to' ), array( array( 'Events', 'experiences/' ), array( 'ROOTED festival', 'festival/' ), array( 'Shop', 'shop/' ), array( 'Basket', 'basket/' ) ) ), '', 'cols' => array( 'label' => 'Words', 'to' => array( 'Opens', 'to' ) ), 'one' => 'link' ),
 				'legal' => array( 'Name in the copyright line', 'line', 'Nilotes Connection' ),
-				'credit' => array( 'Website credit', 'line', 'Designed and maintained by BONO TECHNOLOGIES', 'The last line of every page. Empty both boxes to remove it.', 'empty' => 1 ),
+				'credit' => array( 'Website credit, small words', 'line', 'Designed and maintained by', 'At the bottom right of every page. Empty the name and the phone number to remove the credit.', 'empty' => 1 ),
+				'creditname' => array( 'Name in the credit', 'line', 'BONO TECHNOLOGIES', '', 'empty' => 1 ),
 				'creditphone' => array( 'Phone number in the credit', 'line', '+256779712990', '', 'empty' => 1 ),
 			), 'note' => 'The phone number, address and social links come from Settings.' ),
 		), 'plain' => 1, 'about' => 'These appear on every page.' ),

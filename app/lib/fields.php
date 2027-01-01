@@ -62,7 +62,7 @@ function field_groups() {
 				'self_name'     => array( 'Name the community uses for itself', 'text' ),
 				'other_names'   => array( 'Other names in use', 'text' ),
 				'language'      => array( 'Language', 'text' ),
-				'branch'        => array( 'Language branch', 'select', array( 'Western' => 'Western', 'Eastern' => 'Eastern', 'Southern' => 'Southern' ) ),
+				'branch'        => array( 'Language branch', 'select', array( '' => 'Not confirmed yet', 'Western' => 'Western Nilotic', 'Eastern' => 'Eastern Nilotic', 'Southern' => 'Southern Nilotic', 'Central Sudanic' => 'Central Sudanic' ) ),
 				'countries'     => array( 'Countries', 'tags', 'Separate with commas.' ),
 				'greeting'      => array( 'Greeting, written', 'text' ),
 				'greeting_note' => array( 'What the greeting means', 'text' ),
